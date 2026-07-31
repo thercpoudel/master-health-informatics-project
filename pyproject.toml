@@ -1,0 +1,37 @@
+[project]
+name = "digital-health-mcp-server"
+version = "0.1.0"
+description = "A Model Context Protocol (MCP) server that connects any DHIS2 instance and any FHIR R5 server to Claude and other AI clients."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "RC Poudel" }]
+keywords = ["dhis2", "fhir", "hapi-fhir", "mcp", "model-context-protocol", "health-information-systems", "claude", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "mcp>=1.2.0,<2.0",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+digital-health-mcp = "digital_health_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/digital_health_mcp"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
