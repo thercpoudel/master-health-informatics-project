@@ -25,6 +25,34 @@ All notable changes to this project are documented here.
   imports it; `mcp` still pulls it in transitively).
 
 ### Added
+- Nepal OCL (Open Concept Lab) **terminology connector**, coexisting with the
+  DHIS2 and FHIR connectors as a third independent provider module
+  (`src/digital_health_mcp/terminology/`) with its own async client, cache,
+  models, exceptions, tools, prompts and resources. Read-only; targets Nepal's
+  public OCL (`https://ocl.hmis.gov.np`) with zero configuration, and supports
+  an optional token for private OCL deployments.
+  - System: `terminology_ping`, `terminology_status`, `terminology_version`
+  - Organizations: `list_organizations`, `get_organization`
+  - Sources: `list_sources`, `search_sources`, `get_source`
+  - Collections: `list_collections`, `search_collections`, `get_collection`,
+    `expand_collection`
+  - Concepts: `search_concept`, `lookup_concept`, `concept_details`,
+    `search_by_name`, `search_by_code`, `search_by_synonym`,
+    `search_by_language` (English/Nepali), `list_concept_versions`
+  - Mappings: `find_mapping`, `find_equivalent`, `find_related`, `find_parent`,
+    `find_children`
+  - Translation: `translate_code`, `translate_concept`
+  - Validation: `validate_code`, `concept_exists`, `validate_mapping`
+  - Unified `terminology_search` across resource types
+  - AI semantic services: `suggest_mapping`, `suggest_standard_code`,
+    `semantic_similarity`, `find_duplicate_concepts`, `explain_mapping`,
+    `confidence_score`
+  - Live `terminology://sources` resources and `explore_terminology` /
+    `map_local_to_standard` / `translate_between_systems` prompts
+  - Async HTTP with connection pooling, retry/backoff, header-based pagination
+    and an in-memory TTL cache; path-segment validation and off-host guard
+    against SSRF
+  - Terminology connector test suite (`tests/test_terminology_*.py`)
 - CI workflow (`.github/workflows/ci.yml`) running `ruff check` and `pytest`
   on push/PR.
 - HAPI FHIR R5 connector, coexisting with the DHIS2 connector as an

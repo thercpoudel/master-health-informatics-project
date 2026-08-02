@@ -1,12 +1,12 @@
 [project]
 name = "digital-health-mcp-server"
 version = "0.1.0"
-description = "A Model Context Protocol (MCP) server that connects any DHIS2 instance and any FHIR R5 server to Claude and other AI clients."
+description = "A Model Context Protocol (MCP) server that connects any DHIS2 instance, any FHIR R5 server and Nepal's Open Concept Lab (OCL) terminology service to Claude and other AI clients."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "RC Poudel" }]
-keywords = ["dhis2", "fhir", "hapi-fhir", "mcp", "model-context-protocol", "health-information-systems", "claude", "ai"]
+keywords = ["dhis2", "fhir", "hapi-fhir", "ocl", "open-concept-lab", "terminology", "snomed-ct", "icd-11", "mcp", "model-context-protocol", "health-information-systems", "claude", "ai"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Healthcare Industry",

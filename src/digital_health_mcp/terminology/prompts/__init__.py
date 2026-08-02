@@ -1,0 +1,49 @@
+"""Reusable prompt workflows for the terminology connector."""
+
+from __future__ import annotations
+
+from mcp.server.fastmcp import FastMCP
+
+
+def register(mcp: FastMCP) -> None:
+    @mcp.prompt()
+    def explore_terminology() -> str:
+        """Guide the model through a first look at the OCL server."""
+        return (
+            "Give me an orientation of the Nepal OCL terminology server:\n"
+            "1. Run terminology_ping to confirm the connection.\n"
+            "2. Run list_organizations and summarise who publishes terminology.\n"
+            "3. Run list_sources and group them by source_type (external "
+            "standards like SNOMED CT / ICD-11 vs local dictionaries).\n"
+            "4. Run list_collections for a sample of value sets.\n"
+            "Summarise what terminologies are available and what they cover."
+        )
+
+    @mcp.prompt()
+    def map_local_to_standard(local_term: str) -> str:
+        """Map a local/free-text term to standard SNOMED CT / ICD-11 codes."""
+        return (
+            f"Map the term '{local_term}' to standard terminology:\n"
+            "1. search_concept to find how OCL represents this term.\n"
+            "2. suggest_standard_code to get SNOMED CT and ICD-11 candidates.\n"
+            "3. For the best candidate, use concept_details to confirm its "
+            "definition and find_equivalent to see existing mappings.\n"
+            "Report the recommended standard code(s), the relationship, a "
+            "confidence assessment and your reasoning."
+        )
+
+    @mcp.prompt()
+    def translate_between_systems(
+        from_source: str, code: str, to_source: str
+    ) -> str:
+        """Translate a code from one terminology to another."""
+        return (
+            f"Translate code '{code}' from '{from_source}' to '{to_source}':\n"
+            "1. lookup_concept (or search_by_code) to confirm the source "
+            "concept and its meaning.\n"
+            "2. translate_code to find explicit mappings into the target.\n"
+            "3. If none exist, use translate_concept for name-based candidates "
+            "and explain_mapping to assess each.\n"
+            "State the target code, the relationship (exact vs broader/"
+            "narrower), and whether it is a confirmed mapping or a suggestion."
+        )

@@ -22,6 +22,9 @@ from .fhir.tools import crud as fhir_crud
 from .fhir.tools import operations as fhir_operations
 from .fhir.tools import search as fhir_search
 from .fhir.tools import system as fhir_system
+from .terminology.prompts import register as register_terminology_prompts
+from .terminology.resources import register as register_terminology_resources
+from .terminology.tools import register_all as register_terminology_tools
 
 # Host/port matter only for the HTTP transport (remote / browser connector).
 # Hosting platforms inject a PORT env var; bind 0.0.0.0 so it is reachable.
@@ -41,7 +44,13 @@ mcp = FastMCP(
         "fhir_capability_statement to see what the server supports, then "
         "fhir_search / fhir_read for data. Use patient_everything for a full "
         "patient record and fhir_validate before creating or updating a "
-        "resource on servers that enforce profiles."
+        "resource on servers that enforce profiles.\n"
+        "Terminology (Nepal OCL): call terminology_ping to confirm the "
+        "connection, list_sources to see the available terminologies (SNOMED "
+        "CT, ICD-11, Nepal dictionaries), search_concept to find codes by "
+        "name in English or Nepali, and translate_code / find_equivalent to "
+        "map between systems. It is public and read-only -- no credentials "
+        "needed."
     ),
 )
 
@@ -57,6 +66,12 @@ fhir_system.register(mcp)
 fhir_search.register(mcp)
 fhir_crud.register(mcp)
 fhir_operations.register(mcp)
+
+# Terminology connector (Nepal OCL). Registers its own tools, prompts and
+# resources; independent of the DHIS2 and FHIR connectors above.
+register_terminology_tools(mcp)
+register_terminology_prompts(mcp)
+register_terminology_resources(mcp)
 
 
 # ---------------------------------------------------------------------- #
