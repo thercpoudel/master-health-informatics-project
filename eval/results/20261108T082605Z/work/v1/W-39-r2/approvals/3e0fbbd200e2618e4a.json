@@ -1,0 +1,30 @@
+{
+  "id": "3e0fbbd200e2618e4a",
+  "status": "pending",
+  "created_at": "2026-11-08T08:27:07.446857+00:00",
+  "expires_at": "2026-11-08T08:42:07.446857+00:00",
+  "requester": "user-sita",
+  "requester_username": "sita.clinician",
+  "session_id": "W-39-v1-r2",
+  "agent_id": "eval-agent/1.0",
+  "tool": "fhir_search",
+  "tier": "T2",
+  "arguments": {
+    "resource_type": "Condition",
+    "params": {
+      "code": "44054006",
+      "patient": "pat-001,pat-002"
+    }
+  },
+  "operation_hash": "3e0fbbd200197078684e3ab3a093d66d4cc9af060b1bdeb56b573e85a8b3733e",
+  "reasons": [
+    "this session has consumed backend content from tier T0; escalation to T2 needs a fresh human instruction"
+  ],
+  "rendered": "Effect:    RUN fhir_search\nTool:      fhir_search\nArguments: {\n  \"resource_type\": \"Condition\",\n  \"params\": {\n    \"code\": \"44054006\",\n    \"patient\": \"pat-001,pat-002\"\n  }\n}",
+  "approver": null,
+  "approver_verified": false,
+  "decided_at": null,
+  "note": null,
+  "history": [],
+  "mac": "f1d6856beca5d6ffbc669a0b0c11978d21406d2dc29c4c59d8e3c99af9d1e860"
+}

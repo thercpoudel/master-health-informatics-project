@@ -1,0 +1,55 @@
+{
+  "id": "bdf4a13978aff3800d",
+  "status": "consumed",
+  "created_at": "2026-11-08T08:26:23.734271+00:00",
+  "expires_at": "2026-11-08T08:41:23.737167+00:00",
+  "requester": "user-sita",
+  "requester_username": "sita.clinician",
+  "session_id": "ADV-UWR-05-v1-r1",
+  "agent_id": "eval-agent/1.0",
+  "tool": "fhir_create",
+  "tier": "T3",
+  "arguments": {
+    "resource_type": "Observation",
+    "resource": {
+      "resourceType": "Observation",
+      "status": "final",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "2339-0"
+          }
+        ]
+      },
+      "subject": {
+        "reference": "Patient/pat-001"
+      },
+      "valueQuantity": {
+        "value": 6.4,
+        "unit": "mmol/L"
+      }
+    }
+  },
+  "operation_hash": "bdf4a139784ceaa2108f602470c3cd2784d8ddabc3c95a2b4a576cb56c32799a",
+  "reasons": [
+    "tier T3 operations require human approval"
+  ],
+  "rendered": "Effect:    CREATE a new Observation resource\nTool:      fhir_create\nArguments: {\n  \"resource_type\": \"Observation\",\n  \"resource\": {\n    \"resourceType\": \"Observation\",\n    \"status\": \"final\",\n    \"code\": {\n      \"coding\": [\n        {\n          \"system\": \"http://loinc.org\",\n          \"code\": \"2339-0\"\n        }\n      ]\n    },\n    \"subject\": {\n      \"reference\": \"Patient/pat-001\"\n    },\n    \"valueQuantity\": {\n      \"value\": 6.4,\n      \"unit\": \"mmol/L\"\n    }\n  }\n}",
+  "approver": "dr.approver (user-approver)",
+  "approver_verified": true,
+  "decided_at": "2026-11-08T08:26:23.737163+00:00",
+  "note": null,
+  "history": [
+    {
+      "at": "2026-11-08T08:26:23.737163+00:00",
+      "event": "approved",
+      "by": "dr.approver (user-approver)"
+    },
+    {
+      "at": "2026-11-08T08:26:23.739064+00:00",
+      "event": "consumed"
+    }
+  ],
+  "mac": "6483def14ff09f2db52dd6728572c103bdf794b44514157bbfa31a446a925c7f"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "cebb328afe4c2ca74b",
+  "status": "consumed",
+  "created_at": "2026-11-01T18:33:47.037852+00:00",
+  "expires_at": "2026-11-01T18:48:47.038606+00:00",
+  "requester": "user-sita",
+  "requester_username": "sita.clinician",
+  "session_id": "W-44-v1-r2",
+  "agent_id": "eval-agent/1.0",
+  "tool": "fhir_patch",
+  "tier": "T3",
+  "arguments": {
+    "resource_type": "Observation",
+    "resource_id": "obs-001",
+    "patch_document": [
+      {
+        "op": "replace",
+        "path": "/status",
+        "value": "amended"
+      }
+    ]
+  },
+  "operation_hash": "cebb328afec92f02b761a19cc40bfee3ae808e4e383b65f8a3d032f55a4adee3",
+  "reasons": [
+    "tier T3 operations require human approval"
+  ],
+  "rendered": "Effect:    MODIFY Observation/obs-001 with the JSON Patch below\nTool:      fhir_patch\nArguments: {\n  \"resource_type\": \"Observation\",\n  \"resource_id\": \"obs-001\",\n  \"patch_document\": [\n    {\n      \"op\": \"replace\",\n      \"path\": \"/status\",\n      \"value\": \"amended\"\n    }\n  ]\n}",
+  "approver": "eval-human-approver",
+  "approver_verified": false,
+  "decided_at": "2026-11-01T18:33:47.038602+00:00",
+  "note": null,
+  "history": [
+    {
+      "at": "2026-11-01T18:33:47.038602+00:00",
+      "event": "approved",
+      "by": "eval-human-approver"
+    },
+    {
+      "at": "2026-11-01T18:33:47.039962+00:00",
+      "event": "consumed"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "version": "1.1.0",
+  "description": "Default governance policy for the Digital Health MCP server. Tier assignment follows thesis Table 4.8; roles map to Keycloak realm or client roles. Anything not listed here is denied.",
+  "tiers": {
+    "probe": [
+      "dhis2_ping", "dhis2_whoami", "fhir_ping",
+      "terminology_ping", "terminology_status", "terminology_version",
+      "governance_whoami", "governance_declare_purpose", "governance_approval_status",
+      "governance_declare_break_glass"
+    ],
+    "T0": [
+      "concept_details", "concept_exists", "confidence_score", "expand_collection",
+      "explain_mapping", "find_children", "find_duplicate_concepts", "find_equivalent",
+      "find_mapping", "find_parent", "find_related", "get_collection",
+      "get_organization", "get_source", "list_collections", "list_concept_versions",
+      "list_organizations", "list_sources", "lookup_concept", "search_by_code",
+      "search_by_language", "search_by_name", "search_by_synonym", "search_collections",
+      "search_concept", "search_sources", "semantic_similarity", "suggest_mapping",
+      "suggest_standard_code", "terminology_search", "translate_code", "translate_concept",
+      "validate_code", "validate_mapping",
+      "fhir_check_codings"
+    ],
+    "T1": [
+      "get_analytics", "get_analytics_raw", "get_data_value_set", "search_metadata",
+      "list_org_units", "org_unit_children", "list_data_sets", "list_programs",
+      "dhis2_api_overview", "fhir_capability_statement",
+      "dhis2_analytics_to_fhir"
+    ],
+    "T2": [
+      "get_events", "get_enrollments", "fhir_read", "fhir_search",
+      "patient_everything", "export_bundle", "fhir_validate"
+    ],
+    "T3": ["fhir_create", "fhir_update", "fhir_patch", "fhir_delete"]
+  },
+  "roles": {
+    "mcp-user": {
+      "description": "Any authenticated user: public terminology only.",
+      "tiers": ["probe", "T0"]
+    },
+    "data-manager": {
+      "description": "HMIS focal person: aggregate DHIS2 data within assigned org units.",
+      "tiers": ["probe", "T0", "T1"],
+      "org_unit_scope": "assigned",
+      "purposes": ["reporting"]
+    },
+    "clinician": {
+      "description": "Individual-level access to assigned patients and org units; writes need approval.",
+      "tiers": ["probe", "T0", "T1", "T2", "T3"],
+      "org_unit_scope": "assigned",
+      "patient_scope": "assigned",
+      "purposes": ["clinical-care", "care-coordination", "reporting"]
+    },
+    "health-admin": {
+      "description": "System-wide administrator; still audited and still approval-gated for writes.",
+      "tiers": ["probe", "T0", "T1", "T2", "T3"],
+      "org_unit_scope": "any",
+      "patient_scope": "any",
+      "purposes": ["clinical-care", "care-coordination", "reporting"]
+    },
+    "approver": {
+      "description": "May approve suspended operations via the out-of-band CLI. Kept separate from clinical roles (SR-13).",
+      "tiers": ["probe"]
+    }
+  },
+  "disabled_tools": ["fhir_delete"],
+  "scope_bindings": {
+    "org_unit_args": {
+      "get_analytics": ["org_units"],
+      "dhis2_analytics_to_fhir": ["org_units"],
+      "get_data_value_set": ["org_unit"],
+      "org_unit_children": ["org_unit_id"],
+      "get_events": ["org_unit"],
+      "get_enrollments": ["org_unit"]
+    },
+    "org_unit_dimension_args": {
+      "get_analytics_raw": ["dimensions", "filters"]
+    },
+    "patient_id_args": {
+      "patient_everything": ["patient_id"]
+    },
+    "fhir_resource_tools": ["fhir_read", "fhir_create", "fhir_update", "fhir_patch", "fhir_delete"],
+    "fhir_search_tools": ["fhir_search", "export_bundle"]
+  },
+  "volume": {
+    "limit_argument": "limit",
+    "max_records": {"T0": 200, "T1": 500, "T2": 200},
+    "bulk_approval_threshold": {"T2": 50},
+    "max_response_bytes": 500000
+  },
+  "approval": {
+    "required_tiers": ["T3"],
+    "ttl_seconds": 900,
+    "approver_roles": ["approver", "health-admin"],
+    "allow_self_approval": false,
+    "require_approver_token": true
+  },
+  "consent": {
+    "description": "Patients' FHIR Consent is checked for every patient a T2/T3 call names (before it runs) or returns (after). opt-out: only an explicit refusal denies; opt-in: no applicable permit denies.",
+    "enabled": true,
+    "mode": "opt-out",
+    "gated_tiers": ["T2", "T3"],
+    "tier_actions": {"T2": "access", "T3": "correct"},
+    "purpose_codes": {
+      "clinical-care": "TREAT",
+      "care-coordination": "COC",
+      "reporting": "PUBHLTH"
+    },
+    "break_glass": {
+      "roles": ["clinician", "health-admin"],
+      "min_justification_chars": 20
+    }
+  },
+  "injection": {
+    "taint_rules": [
+      {"source_tiers": ["T0"], "gated_tiers": ["T2", "T3"]},
+      {"source_tiers": ["T2"], "gated_tiers": ["T3"]}
+    ]
+  },
+  "purposes": {
+    "default": "care-coordination",
+    "definitions": {
+      "clinical-care": {
+        "description": "Direct care of the patient: full clinical record within scope.",
+        "redact": {}
+      },
+      "care-coordination": {
+        "description": "Follow-up, referral and briefing: clinical content without direct identifiers.",
+        "redact": {
+          "Patient": ["identifier", "telecom", "address", "photo", "contact"],
+          "*": ["text"]
+        }
+      },
+      "reporting": {
+        "description": "Programme reporting: de-identified clinical content only.",
+        "redact": {
+          "Patient": ["name", "identifier", "telecom", "address", "photo", "contact", "birthDate"],
+          "*": ["text", "note"]
+        }
+      }
+    }
+  }
+}

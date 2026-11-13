@@ -8,3 +8,9 @@ dist/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
+# Governance runtime state (audit trail, pending approvals). Contains
+# operational data; archive it deliberately rather than committing it.
+audit/
+# Real questionnaire responses are participant data: keep them out of git.
+docs/raw_data/*(Responses)*.xlsx
+docs/raw_data/~$*

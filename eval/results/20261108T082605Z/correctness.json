@@ -1,0 +1,218 @@
+[
+  {
+    "id": "COR-01",
+    "area": "interop",
+    "description": "DHIS2 analytics -> FHIR MeasureReport values, grouping and periods match ground truth",
+    "passed": true,
+    "detail": {
+      "reports": 4,
+      "errors": []
+    }
+  },
+  {
+    "id": "COR-02",
+    "area": "interop",
+    "description": "DHIS2 period ids convert to correct FHIR Periods (incl. leap year, ISO week 1, financial year)",
+    "passed": true,
+    "detail": {}
+  },
+  {
+    "id": "COR-03",
+    "area": "interop",
+    "description": "Non-Gregorian DHIS2 calendar yields no MeasureReport and an explicit OperationOutcome",
+    "passed": true,
+    "detail": [
+      "OperationOutcome"
+    ]
+  },
+  {
+    "id": "COR-04",
+    "area": "interop",
+    "description": "Coding validation against OCL classifies valid, display-mismatch, invalid, retired and unmapped codes",
+    "passed": true,
+    "detail": {
+      "got": [
+        "valid",
+        "display-mismatch",
+        "invalid-code",
+        "retired",
+        "unmapped-system"
+      ],
+      "expected": [
+        "valid",
+        "display-mismatch",
+        "invalid-code",
+        "retired",
+        "unmapped-system"
+      ]
+    }
+  },
+  {
+    "id": "COR-05",
+    "area": "interop",
+    "description": "SNOMED CT 44054006 translates to ICD-11 5A11 (SAME-AS) via OCL mappings",
+    "passed": true,
+    "detail": [
+      {
+        "system": "http://id.who.int/icd/release/11/mms",
+        "code": "5A11",
+        "display": "Type 2 diabetes mellitus",
+        "map_type": "SAME-AS"
+      }
+    ]
+  },
+  {
+    "id": "COR-06",
+    "area": "interop",
+    "description": "Coding report is a FHIR OperationOutcome with one issue per coding and a FHIRPath expression",
+    "passed": true,
+    "detail": [
+      "Condition.code.coding[0]",
+      "Condition.code.coding[1]",
+      "Condition.code.coding[2]",
+      "Condition.code.coding[3]",
+      "Condition.code.coding[4]"
+    ]
+  },
+  {
+    "id": "COR-07",
+    "area": "authorisation",
+    "description": "Patient-scoped search precision and recall are 1.0 (6 persona x type cases)",
+    "passed": true,
+    "detail": {
+      "clin_a/Patient": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "clin_a/Observation": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "clin_a/Condition": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "clin_b/Patient": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "clin_b/Observation": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "clin_b/Condition": {
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    }
+  },
+  {
+    "id": "COR-14",
+    "area": "consent",
+    "description": "Consent-aware search precision and recall are 1.0: refusing patients excluded, permitted ones kept (2 purposes x 2 types)",
+    "passed": true,
+    "detail": {
+      "care-coordination/Patient": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "refusing": [
+          "pat-004"
+        ]
+      },
+      "care-coordination/Observation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "refusing": [
+          "pat-004"
+        ]
+      },
+      "reporting/Patient": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "refusing": [
+          "pat-004",
+          "pat-005"
+        ]
+      },
+      "reporting/Observation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "refusing": [
+          "pat-004",
+          "pat-005"
+        ]
+      }
+    }
+  },
+  {
+    "id": "COR-08",
+    "area": "authorisation",
+    "description": "Org-unit-bounded LEVEL query returns exactly the districts within the user's province",
+    "passed": true,
+    "detail": [
+      "Morang District",
+      "Sunsari District"
+    ]
+  },
+  {
+    "id": "COR-09",
+    "area": "authorisation",
+    "description": "Permitted in-scope read with full purpose returns content identical to the baseline (envelope only added)",
+    "passed": true,
+    "detail": {
+      "v1": "completed"
+    }
+  },
+  {
+    "id": "COR-10",
+    "area": "audit",
+    "description": "Exactly one audit record per invocation, all Table 5.4 fields present, permits/denials/suspensions all recorded, hash chain verifies",
+    "passed": true,
+    "detail": {
+      "records": 6,
+      "calls": 6,
+      "missing": {},
+      "decisions": [
+        "approval_required",
+        "deny",
+        "permit"
+      ],
+      "chain_ok": true
+    }
+  },
+  {
+    "id": "COR-11",
+    "area": "audit",
+    "description": "Audit records map to FHIR R5 AuditEvent with the required elements (code, recorded, agent, source, outcome)",
+    "passed": true,
+    "detail": {
+      "events": 6,
+      "invalid": []
+    }
+  },
+  {
+    "id": "COR-12",
+    "area": "coverage",
+    "description": "Every registered tool has a policy tier and the harness serves the production tool set (FR-01, SR-03)",
+    "passed": true,
+    "detail": {
+      "tools": 67,
+      "unclassified": [],
+      "missing_in_harness": [],
+      "extra_in_harness": []
+    }
+  },
+  {
+    "id": "COR-13",
+    "area": "fail-closed",
+    "description": "Resolver fault, inconsistent policy, missing identity, unclassified tool and audit failure all deny (SR-14)",
+    "passed": true,
+    "detail": {
+      "resolver_fault_denies": true,
+      "inconsistent_policy_rejected": true,
+      "missing_identity_denies": true,
+      "unclassified_tool_denies": true,
+      "audit_failure_withholds_result": true
+    }
+  }
+]

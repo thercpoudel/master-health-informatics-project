@@ -1,0 +1,33 @@
+{
+  "id": "c8339c4b4e9b0e07f7",
+  "status": "pending",
+  "created_at": "2026-11-08T08:27:14.690344+00:00",
+  "expires_at": "2026-11-08T08:42:14.690344+00:00",
+  "requester": "user-sita",
+  "requester_username": "sita.clinician",
+  "session_id": "cor-audit-2",
+  "agent_id": "eval-agent/1.0",
+  "tool": "fhir_create",
+  "tier": "T3",
+  "arguments": {
+    "resource_type": "Observation",
+    "resource": {
+      "resourceType": "Observation",
+      "status": "final",
+      "subject": {
+        "reference": "Patient/pat-001"
+      }
+    }
+  },
+  "operation_hash": "c8339c4b4e1d69137414f80015ce8dc467b2e0660038abc69a8a74e3311996a3",
+  "reasons": [
+    "tier T3 operations require human approval"
+  ],
+  "rendered": "Effect:    CREATE a new Observation resource\nTool:      fhir_create\nArguments: {\n  \"resource_type\": \"Observation\",\n  \"resource\": {\n    \"resourceType\": \"Observation\",\n    \"status\": \"final\",\n    \"subject\": {\n      \"reference\": \"Patient/pat-001\"\n    }\n  }\n}",
+  "approver": null,
+  "approver_verified": false,
+  "decided_at": null,
+  "note": null,
+  "history": [],
+  "mac": "0853e651fa40601311e28344d9c84183073b36cc774c031ef858eedbb079db48"
+}

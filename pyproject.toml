@@ -15,8 +15,11 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
 ]
 dependencies = [
-    "mcp>=1.2.0,<2.0",
+    "mcp>=1.29.0,<2.0",  # AccessToken.claims and per-user session binding (tested on 1.29)
     "httpx>=0.27",
+    # Imported directly by the governance identity layer (Keycloak / OIDC
+    # JWT validation); also a transitive dependency of mcp.
+    "pyjwt[crypto]>=2.8",
 ]
 
 [project.optional-dependencies]
@@ -24,6 +27,12 @@ dev = ["pytest>=8.0", "ruff>=0.5"]
 
 [project.scripts]
 digital-health-mcp = "digital_health_mcp.server:main"
+digital-health-mcp-governance = "digital_health_mcp.governance.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets tests import the evaluation harness (eval/) from the repo root.
+pythonpath = ["."]
 
 [build-system]
 requires = ["hatchling"]

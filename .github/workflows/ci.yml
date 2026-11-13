@@ -2,7 +2,8 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # The repository's default branch is master; main kept for forks.
+    branches: [main, master]
   pull_request:
 
 jobs:
@@ -26,3 +27,9 @@ jobs:
 
       - name: Test
         run: pytest -q
+
+      - name: Governance coverage (every tool has a policy tier)
+        run: digital-health-mcp-governance inventory
+
+      - name: Evaluation smoke run (synthetic backends)
+        run: python -m eval run --quick --out "$RUNNER_TEMP/eval"

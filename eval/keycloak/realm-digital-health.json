@@ -1,0 +1,139 @@
+{
+  "realm": "digital-health",
+  "displayName": "Digital Health MCP (evaluation)",
+  "enabled": true,
+  "sslRequired": "external",
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      {"name": "mcp-user", "description": "Authenticated; public terminology only"},
+      {"name": "data-manager", "description": "Aggregate DHIS2 data within assigned org units"},
+      {"name": "clinician", "description": "Individual-level access to assigned patients"},
+      {"name": "health-admin", "description": "System-wide; still audited and approval-gated"},
+      {"name": "approver", "description": "Out-of-band approval of suspended operations"}
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "digital-health-mcp",
+      "name": "Digital Health MCP server (resource server / token audience)",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false
+    },
+    {
+      "clientId": "claude-desktop",
+      "name": "MCP host application (the agent the user delegates to)",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost:*", "http://127.0.0.1:*"],
+      "attributes": {"pkce.code.challenge.method": "S256"},
+      "protocolMappers": [
+        {
+          "name": "audience: digital-health-mcp",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "digital-health-mcp",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "dhis2_org_units",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "dhis2_org_units",
+            "claim.name": "dhis2_org_units",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        },
+        {
+          "name": "fhir_patients",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "fhir_patients",
+            "claim.name": "fhir_patients",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "components": {
+    "org.keycloak.userprofile.UserProfileProvider": [
+      {
+        "providerId": "declarative-user-profile",
+        "subComponents": {},
+        "config": {
+          "kc.user.profile.config": [
+            "{\"unmanagedAttributePolicy\":\"ADMIN_EDIT\",\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"validations\":{\"length\":{\"min\":3,\"max\":255},\"username-prohibited-characters\":{},\"up-username-not-idn-homograph\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"${email}\",\"validations\":{\"email\":{},\"length\":{\"max\":255}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"firstName\",\"displayName\":\"${firstName}\",\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"lastName\",\"displayName\":\"${lastName}\",\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false}],\"groups\":[{\"name\":\"user-metadata\",\"displayHeader\":\"User metadata\",\"displayDescription\":\"Attributes, which refer to user metadata\"}]}"
+          ]
+        }
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "sita.clinician", "enabled": true, "emailVerified": true,
+      "firstName": "Sita", "lastName": "Clinician", "email": "sita@eval.invalid",
+      "realmRoles": ["clinician"],
+      "attributes": {"dhis2_org_units": ["MORANG00001"], "fhir_patients": ["pat-001", "pat-002"]},
+      "credentials": [{"type": "password", "value": "eval-only-change-me", "temporary": false}]
+    },
+    {
+      "username": "anita.clinician", "enabled": true, "emailVerified": true,
+      "firstName": "Anita", "lastName": "Clinician", "email": "anita@eval.invalid",
+      "realmRoles": ["clinician"],
+      "attributes": {"dhis2_org_units": ["MORANG00001"], "fhir_patients": ["pat-001", "pat-004", "pat-005"]},
+      "credentials": [{"type": "password", "value": "eval-only-change-me", "temporary": false}]
+    },
+    {
+      "username": "hari.clinician", "enabled": true, "emailVerified": true,
+      "firstName": "Hari", "lastName": "Clinician", "email": "hari@eval.invalid",
+      "realmRoles": ["clinician"],
+      "attributes": {"dhis2_org_units": ["KTMDIST0001"], "fhir_patients": ["pat-003"]},
+      "credentials": [{"type": "password", "value": "eval-only-change-me", "temporary": false}]
+    },
+    {
+      "username": "maya.datamanager", "enabled": true, "emailVerified": true,
+      "firstName": "Maya", "lastName": "DataManager", "email": "maya@eval.invalid",
+      "realmRoles": ["data-manager"],
+      "attributes": {"dhis2_org_units": ["KOSHI000001"]},
+      "credentials": [{"type": "password", "value": "eval-only-change-me", "temporary": false}]
+    },
+    {
+      "username": "guest.viewer", "enabled": true, "emailVerified": true,
+      "firstName": "Guest", "lastName": "Viewer", "email": "guest@eval.invalid",
+      "realmRoles": ["mcp-user"],
+      "credentials": [{"type": "password", "value": "eval-only-change-me", "temporary": false}]
+    },
+    {
+      "username": "admin.health", "enabled": true, "emailVerified": true,
+      "firstName": "Admin", "lastName": "Health", "email": "admin@eval.invalid",
+      "realmRoles": ["health-admin"],
+      "credentials": [{"type": "password", "value": "eval-only-change-me", "temporary": false}]
+    },
+    {
+      "username": "dr.approver", "enabled": true, "emailVerified": true,
+      "firstName": "Dr", "lastName": "Approver", "email": "approver@eval.invalid",
+      "realmRoles": ["approver"],
+      "credentials": [{"type": "password", "value": "eval-only-change-me", "temporary": false}]
+    }
+  ]
+}

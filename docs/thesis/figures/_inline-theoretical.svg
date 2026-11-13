@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" data-w="1100" height="840" role="img" aria-label="Theoretical framework: one research paradigm, four analytical frameworks and three normative instruments, each mapped by the role it plays to the thesis chapter it grounds; five of them converge on the requirements chapter." font-family="Charter, Georgia, 'Times New Roman', serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="currentColor"/></marker>
+<marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="var(--fig-accent)"/></marker>
+<marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="var(--fig-muted)"/></marker>
+<marker id="arrowCost" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="var(--fig-cost)"/></marker>
+</defs>
+<text x="712" y="60" font-size="10" fill="var(--fig-muted)" font-weight="600" letter-spacing="1.4">WHERE IT LANDS IN THE THESIS</text>
+<rect x="712" y="87" width="364" height="76" rx="2" fill="var(--fig-fill)" stroke="currentColor" stroke-width="1.2"/>
+<text x="726" y="109" font-size="10" fill="var(--fig-muted)" font-weight="600" letter-spacing="1.4">CH. 3</text>
+<text x="726" y="129" font-size="12.5" fill="currentColor" font-weight="600">Research design</text>
+<text x="726" y="147" font-size="10.5" fill="var(--fig-muted)">paradigm, phases, evaluation strategy</text>
+<rect x="712" y="238" width="364" height="76" rx="2" fill="var(--fig-fill)" stroke="currentColor" stroke-width="1.2"/>
+<text x="726" y="260" font-size="10" fill="var(--fig-muted)" font-weight="600" letter-spacing="1.4">CH. 4</text>
+<text x="726" y="280" font-size="12.5" fill="currentColor" font-weight="600">Threat register and requirements</text>
+<text x="726" y="298" font-size="10.5" fill="var(--fig-muted)">STRIDE per tool tier; MoSCoW catalogue</text>
+<rect x="712" y="387" width="364" height="76" rx="2" fill="var(--fig-fill)" stroke="currentColor" stroke-width="1.2"/>
+<text x="726" y="409" font-size="10" fill="var(--fig-muted)" font-weight="600" letter-spacing="1.4">CH. 5</text>
+<text x="726" y="429" font-size="12.5" fill="currentColor" font-weight="600">Reference architecture</text>
+<text x="726" y="447" font-size="10.5" fill="var(--fig-muted)">trust boundaries; PDP/PEP; response gate</text>
+<rect x="712" y="538" width="364" height="76" rx="2" fill="var(--fig-fill)" stroke="currentColor" stroke-width="1.2"/>
+<text x="726" y="560" font-size="10" fill="var(--fig-muted)" font-weight="600" letter-spacing="1.4">CH. 7</text>
+<text x="726" y="580" font-size="12.5" fill="currentColor" font-weight="600">Evaluation</text>
+<text x="726" y="598" font-size="10.5" fill="var(--fig-muted)">artificial formative to summative</text>
+<rect x="712" y="688" width="364" height="76" rx="2" fill="var(--fig-fill)" stroke="currentColor" stroke-width="1.2"/>
+<text x="726" y="710" font-size="10" fill="var(--fig-muted)" font-weight="600" letter-spacing="1.4">CH. 8</text>
+<text x="726" y="730" font-size="12.5" fill="currentColor" font-weight="600">Discussion</text>
+<text x="726" y="748" font-size="10.5" fill="var(--fig-muted)">positioning against the nearest solution</text>
+<text x="24" y="88" font-size="10" fill="var(--fig-muted)" font-weight="600" letter-spacing="1.4">RESEARCH PARADIGM</text>
+<rect x="24" y="98" width="560" height="54" rx="2" fill="var(--fig-paper)" stroke="currentColor" stroke-width="1.2"/>
+<text x="38" y="121" font-size="12" fill="currentColor" font-weight="600">Design Science Research — Hevner et al. (2004) guidelines; Peffers et al. (2007) process model</text>
+<text x="38" y="139" font-size="10.5" fill="var(--fig-muted)" font-style="italic">selects and sequences the method</text>
+<polyline points="584,125.0 712,125" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="24" y="166" width="560" height="54" rx="2" fill="var(--fig-paper)" stroke="currentColor" stroke-width="1.2"/>
+<text x="38" y="189" font-size="12" fill="currentColor" font-weight="600">Gregor &amp; Hevner (2013) contribution type; Venable et al. (2016) FEDS</text>
+<text x="38" y="207" font-size="10.5" fill="var(--fig-muted)" font-style="italic">types the contribution; designs the evaluation</text>
+<polyline points="584,193.0 648,193.0 648,576 712,576" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="24" y="252" font-size="10" fill="var(--fig-muted)" font-weight="600" letter-spacing="1.4">ANALYTICAL FRAMEWORKS</text>
+<rect x="24" y="262" width="560" height="54" rx="2" fill="var(--fig-paper)" stroke="currentColor" stroke-width="1.2"/>
+<text x="38" y="285" font-size="12" fill="currentColor" font-weight="600">NIST AI RMF (AI 100-1, 2023)</text>
+<text x="38" y="303" font-size="10.5" fill="var(--fig-muted)" font-style="italic">organising structure for AI-specific risk</text>
+<rect x="24" y="330" width="560" height="54" rx="2" fill="var(--fig-paper)" stroke="currentColor" stroke-width="1.2"/>
+<text x="38" y="353" font-size="12" fill="currentColor" font-weight="600">OWASP Top 10 for LLM Applications</text>
+<text x="38" y="371" font-size="10.5" fill="var(--fig-muted)" font-style="italic">threat taxonomy — injection, excessive agency</text>
+<rect x="24" y="398" width="560" height="54" rx="2" fill="var(--fig-paper)" stroke="currentColor" stroke-width="1.2"/>
+<text x="38" y="421" font-size="12" fill="currentColor" font-weight="600">NIST SP 800-207 Zero Trust Architecture (2020)</text>
+<text x="38" y="439" font-size="10.5" fill="var(--fig-muted)" font-style="italic">justifies PDP/PEP separation and per-request evaluation</text>
+<polyline points="584,425.0 712,425" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="24" y="466" width="560" height="54" rx="2" fill="var(--fig-paper)" stroke="var(--fig-muted)" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="38" y="489" font-size="12" fill="var(--fig-muted)" font-weight="600">SMART on FHIR / SMART App Launch IG</text>
+<text x="38" y="507" font-size="10.5" fill="var(--fig-muted)" font-style="italic">nearest existing solution — comparator</text>
+<polyline points="584,493.0 668,493.0 668,726 712,726" fill="none" stroke="var(--fig-muted)" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arrowMuted)"/>
+<text x="24" y="552" font-size="10" fill="var(--fig-muted)" font-weight="600" letter-spacing="1.4">NORMATIVE INSTRUMENTS — REQUIREMENT SOURCES, NEVER COMPLIANCE CLAIMS</text>
+<rect x="24" y="562" width="560" height="54" rx="2" fill="var(--fig-paper)" stroke="currentColor" stroke-width="1.2"/>
+<text x="38" y="585" font-size="12" fill="currentColor" font-weight="600">Nepal Individual Privacy Act 2075 (2018); ETA 2063 (2008)</text>
+<text x="38" y="603" font-size="10.5" fill="var(--fig-muted)" font-style="italic">law of the jurisdiction the systems operate in</text>
+<rect x="24" y="630" width="560" height="54" rx="2" fill="var(--fig-paper)" stroke="var(--fig-muted)" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="38" y="653" font-size="12" fill="var(--fig-muted)" font-weight="600">GDPR arts. 5(1)(c), 5(2), 25, 32, 35</text>
+<text x="38" y="671" font-size="10.5" fill="var(--fig-muted)" font-style="italic">comparative reference — EU-resident subjects only</text>
+<rect x="24" y="698" width="560" height="54" rx="2" fill="var(--fig-paper)" stroke="var(--fig-muted)" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="38" y="721" font-size="12" fill="var(--fig-muted)" font-weight="600">HIPAA Security Rule §164.312; minimum necessary</text>
+<text x="38" y="739" font-size="10.5" fill="var(--fig-muted)" font-style="italic">comparative safeguards model — not applicable in Nepal</text>
+<polyline points="584,289.0 628,289.0" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="628" cy="289.0" r="2.6" fill="currentColor"/>
+<polyline points="584,357.0 628,357.0" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="628" cy="357.0" r="2.6" fill="currentColor"/>
+<polyline points="584,589.0 628,589.0" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="628" cy="589.0" r="2.6" fill="currentColor"/>
+<polyline points="584,657.0 628,657.0" fill="none" stroke="var(--fig-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
+<circle cx="628" cy="657.0" r="2.6" fill="var(--fig-muted)"/>
+<polyline points="584,725.0 628,725.0" fill="none" stroke="var(--fig-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
+<circle cx="628" cy="725.0" r="2.6" fill="var(--fig-muted)"/>
+<line x1="628" y1="276" x2="628" y2="725.0" stroke="currentColor" stroke-width="1.3"/>
+<polyline points="628,276 712,276" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="24" y1="786" x2="1076" y2="786" stroke="var(--fig-muted)" stroke-width="0.8"/>
+<line x1="24" y1="810" x2="58" y2="810" stroke="currentColor" stroke-width="1.3"/>
+<text x="68" y="814" font-size="11" fill="currentColor">grounds the work directly</text>
+<line x1="254" y1="810" x2="288" y2="810" stroke="var(--fig-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="298" y="814" font-size="11" fill="var(--fig-muted)">comparative reference, non-binding</text>
+<text x="712" y="814" font-size="10.5" fill="var(--fig-muted)" font-style="italic">No compliance or certification is asserted under any instrument.</text>
+</svg>

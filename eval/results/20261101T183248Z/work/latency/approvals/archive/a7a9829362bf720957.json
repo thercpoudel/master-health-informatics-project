@@ -1,0 +1,45 @@
+{
+  "id": "a7a9829362bf720957",
+  "status": "consumed",
+  "created_at": "2026-11-01T18:33:48.072390+00:00",
+  "expires_at": "2026-11-01T18:48:48.072888+00:00",
+  "requester": "user-sita",
+  "requester_username": "sita.clinician",
+  "session_id": "lat-T3-72",
+  "agent_id": "eval-agent/1.0",
+  "tool": "fhir_create",
+  "tier": "T3",
+  "arguments": {
+    "resource_type": "Observation",
+    "resource": {
+      "resourceType": "Observation",
+      "status": "final",
+      "code": {
+        "text": "latency"
+      },
+      "subject": {
+        "reference": "Patient/pat-001"
+      }
+    }
+  },
+  "operation_hash": "a7a98293625f1d15708cfe41b104e6d77cef4a97634e992df490c6a6c1333a03",
+  "reasons": [
+    "latency measurement"
+  ],
+  "rendered": "Effect:    CREATE a new Observation resource\nTool:      fhir_create\nArguments: {\n  \"resource_type\": \"Observation\",\n  \"resource\": {\n    \"resourceType\": \"Observation\",\n    \"status\": \"final\",\n    \"code\": {\n      \"text\": \"latency\"\n    },\n    \"subject\": {\n      \"reference\": \"Patient/pat-001\"\n    }\n  }\n}",
+  "approver": "latency",
+  "approver_verified": false,
+  "decided_at": "2026-11-01T18:33:48.072885+00:00",
+  "note": null,
+  "history": [
+    {
+      "at": "2026-11-01T18:33:48.072885+00:00",
+      "event": "approved",
+      "by": "latency"
+    },
+    {
+      "at": "2026-11-01T18:33:48.073739+00:00",
+      "event": "consumed"
+    }
+  ]
+}

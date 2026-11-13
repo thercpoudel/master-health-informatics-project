@@ -1,0 +1,30 @@
+# Live evaluation environment: Keycloak (identity) + HAPI FHIR R5 (clinical
+# data). DHIS2 is not containerised here -- point DHIS2_BASE_URL at a play
+# instance or your own containerised DHIS2 (eval plan section 4 fallback).
+#
+#   docker compose -f docker-compose.eval.yml up -d
+#   python -m eval fixtures --out eval/fixtures       # synthetic FHIR data
+#   curl -X POST -H 'Content-Type: application/fhir+json' \
+#        --data @eval/fixtures/fhir-transaction.json http://localhost:8090/fhir
+#
+# See docs/evaluation/EVALUATION-FRAMEWORK.md ("Live mode") for obtaining
+# Keycloak tokens and starting the governed server against these services.
+# Credentials below are for a disposable local evaluation stack only.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0.7
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./eval/keycloak/realm-digital-health.json:/opt/keycloak/data/import/realm-digital-health.json:ro
+
+  hapi-fhir:
+    image: hapiproject/hapi:v7.6.0
+    environment:
+      hapi.fhir.fhir_version: R5
+    ports:
+      - "8090:8080"
