@@ -1,39 +1,23 @@
-"""MCP tool groups for the Nepal OCL terminology connector.
+"""MCP tool groups for the terminology connector.
 
-Each module exposes a ``register(mcp)`` function that attaches its tools to the
-shared FastMCP server. ``register_all`` is a convenience that wires up every
-group in one call.
+Nine tools, shaped after the FHIR terminology-service operations, front every
+configured terminology server (Nepal OCL by default, plus any FHIR
+terminology server in ``TERMINOLOGY_SERVERS``):
+
+* ``core``      -- terminology_status, _search, _lookup, _validate
+* ``mapping``   -- terminology_translate, _relations, _compare
+* ``discovery`` -- terminology_browse, _suggest
+
+Each module exposes ``register(mcp)``; ``register_all`` wires up all three.
 """
 
 from __future__ import annotations
 
 from mcp.server.fastmcp import FastMCP
 
-from . import (
-    collections,
-    concepts,
-    mappings,
-    organizations,
-    search,
-    semantic,
-    sources,
-    system,
-    translation,
-    validation,
-)
+from . import core, discovery, mapping
 
-_MODULES = (
-    system,
-    organizations,
-    sources,
-    collections,
-    concepts,
-    mappings,
-    search,
-    validation,
-    translation,
-    semantic,
-)
+_MODULES = (core, mapping, discovery)
 
 
 def register_all(mcp: FastMCP) -> None:

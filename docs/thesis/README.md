@@ -22,8 +22,8 @@ This is a **complete structural draft, not a submittable thesis.** The distincti
 
 | File | Contents | Status |
 |---|---|---|
-| `PART-A-DIAGNOSIS.md` | Stage 1 — research diagnosis and advisory | Complete |
-| `STAGE-2-RESEARCH-FRAMEWORK.md` | Stage 2 — proposal-grade framework | Complete |
+| `archive/PART-A-DIAGNOSIS.md` | Stage 1 — research diagnosis and advisory | Complete |
+| `archive/STAGE-2-RESEARCH-FRAMEWORK.md` | Stage 2 — proposal-grade framework | Complete |
 | `00-FRONT-MATTER.md` | Title, abstract, keywords, abbreviations, figure and table lists | Draft; abstract results sentences pending |
 | `01-INTRODUCTION.md` | Background, problem, gap, RQs, objectives, scope, significance | **Substantive** |
 | `02-LITERATURE-REVIEW.md` | Review structure, search protocol, frameworks, gap analysis | **Skeleton — needs Stage 3** |
@@ -77,7 +77,7 @@ Before submission, **no marker should remain**. Their presence is the completion
 
 ## Unresolved from Stage 1
 
-Still outstanding, and each is stated as an assumption (A1–A6) in `STAGE-2-RESEARCH-FRAMEWORK.md` §0:
+Still outstanding, and each is stated as an assumption (A1–A6) in `archive/STAGE-2-RESEARCH-FRAMEWORK.md` §0:
 
 1. Ethics determination — was real patient data written to the public HAPI sandbox?
 2. University thesis regulations — word limit, structure, style, deadline.

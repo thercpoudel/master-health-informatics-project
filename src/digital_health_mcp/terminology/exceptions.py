@@ -41,3 +41,18 @@ class OCLAPIError(OCLError):
         self.status_code = status_code
         self.detail = detail
         super().__init__(f"OCL API returned {status_code}: {detail}")
+
+
+# The connector now fronts several terminology servers (OCL plus any FHIR
+# terminology service); the OCL names are kept so existing callers still work.
+TerminologyError = OCLError
+TerminologyNotFoundError = OCLNotFoundError
+
+
+class TerminologyServerError(OCLAPIError):
+    """A non-OCL terminology server returned an unexpected error status."""
+
+    def __init__(self, server: str, status_code: int, detail: str) -> None:
+        super().__init__(status_code, detail)
+        self.server = server
+        self.args = (f"{server} returned {status_code}: {detail}",)

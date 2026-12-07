@@ -10,6 +10,7 @@ from mcp.server.fastmcp import FastMCP
 from ..dhis2.client import dimension_params
 from ..dhis2.client import get_client as get_dhis2_client
 from ..terminology.client import get_client as get_ocl_client
+from ..terminology.registry import get_registry
 from .codings import validate_resource_codings
 from .measure_report import analytics_to_measure_reports
 
@@ -57,13 +58,14 @@ def register(mcp: FastMCP) -> None:
 
     @mcp.tool()
     async def fhir_check_codings(resource: dict, target_system: str = "") -> str:
-        """Validate every Coding in a FHIR resource against the OCL
-        terminology service and return a FHIR OperationOutcome.
+        """Validate every Coding in a FHIR resource against the terminology
+        servers and return a FHIR OperationOutcome.
 
-        Each coding's `system` URI (e.g. http://snomed.info/sct) is mapped to
-        an OCL source; the code is checked for existence, retirement and
-        display-text agreement. With `target_system`, equivalent codes in
-        that system are looked up through OCL mappings.
+        Each coding's `system` URI (e.g. http://snomed.info/sct) is routed to
+        the server configured for it (Nepal OCL by default); the code is
+        checked for existence, retirement and display-text agreement. With
+        `target_system`, equivalent codes in that system are looked up through
+        the server's mappings.
 
         Args:
             resource: any FHIR resource (Condition, Observation, ...).
@@ -71,6 +73,7 @@ def register(mcp: FastMCP) -> None:
                 'http://id.who.int/icd/release/11/mms'.
         """
         report = await validate_resource_codings(
-            resource, get_ocl_client(), target_system=target_system
+            resource, get_ocl_client(), target_system=target_system,
+            registry=get_registry(),
         )
         return json.dumps(report, indent=2, ensure_ascii=False)

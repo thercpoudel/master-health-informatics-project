@@ -4,7 +4,7 @@
 
 **[REQUIRES STAGE 3]**
 
-To contain: databases searched with access dates; verbatim search strings per database including syntax; inclusion and exclusion criteria as applied; PRISMA 2020 flow diagram with counts at identification, screening, eligibility and inclusion; the data extraction form; and the list of excluded full-text sources with exclusion reasons.
+**Drafted:** `appendices/APPENDIX-A-LITERATURE-SEARCH.md` — search date, sources searched, every query verbatim, what each located, what was included or excluded and why, and the searches not yet executed. The review is a structured narrative review (§2.1.2), so no PRISMA flow diagram is reported.
 
 Also to record: the date of the final re-run of the MCP and agentic-AI searches (risk R-02), and any sources added at that point.
 

@@ -62,7 +62,7 @@ Here the baseline is neither. It is a real system, built in good faith, that a r
 | Ph. | DSRM activity | Method | Output | Ch. | Est. |
 |---|---|---|---|---|---|
 | 1 | Problem identification and motivation | Source inspection; deployment analysis; **freeze and tag v0** | Problem statement; tagged baseline | 1 | 2 wk |
-| 2 | *(Rigour cycle)* | Structured literature review per §2.1.2; PRISMA flow | Review; gap statement; search protocol | 2 | 6 wk |
+| 2 | *(Rigour cycle)* | Structured narrative review with documented search per §2.1.2 (revised from PRISMA systematic review; rationale in §2.1.2) | Review; gap statement; search protocol | 2 | 6 wk |
 | 3 | Define objectives of a solution | Requirements derivation from threats, law, and 42 documented use cases; MoSCoW | Requirements catalogue with bidirectional traceability | 4 | 3 wk |
 | 4 | *(Problem characterisation)* | STRIDE adapted for agentic systems; OWASP and NIST AI RMF mapping; **scoring rubric fixed before scoring** | Threat register | 4 | 3 wk |
 | 5 | Design and development *(design)* | Architecture specification; **adversarial suite authored and frozen** | Architecture; frozen suite | 5 | 4 wk |

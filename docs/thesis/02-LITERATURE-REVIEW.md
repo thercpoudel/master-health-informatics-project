@@ -1,9 +1,7 @@
 # Chapter 2 — Literature Review
 
-> **CHAPTER STATUS: STRUCTURED SKELETON.**
-> This chapter is written to the depth that verifiable primary sources support. Specifications, standards and framework documents are cited directly and are reliable. **Peer-reviewed empirical literature is not cited here, because it has not yet been systematically searched.** Every location requiring such evidence is marked. Populating them is Stage 3 (Phase 2 of the research design, §3.5) and is the single largest remaining writing task.
->
-> This is a deliberate methodological choice, not an omission of convenience. Fabricating plausible-looking citations would be undetectable to a casual reader and fatal on examination.
+> **CHAPTER STATUS: SUBSTANTIVE DRAFT (18 November 2026).**
+> Written from a structured, documented search executed 18 November 2026 (Appendix A). Every source cited here was located and its bibliographic identity checked during that search. Items whose page numbers, venues or exact provisions still need checking against the full text carry `[VERIFY …]` in Chapter 10; items that could not be located carry `[SOURCE VERIFICATION REQUIRED]`. Preprints are identified as such wherever they carry an argument.
 
 ---
 
@@ -11,42 +9,32 @@
 
 ### 2.1.1 Objectives of the review
 
-The review establishes: (a) the state of health-system interoperability practice and the client model it assumes; (b) the technical foundations of DHIS2, FHIR and terminology services relevant to agent mediation; (c) the Model Context Protocol as specified, including its authorisation provisions and their limits; (d) the security and governance frameworks applicable to agentic access; (e) the normative instruments governing health data in the study jurisdiction and in comparative jurisdictions; and (f) the boundary between (a) and (d), where the gap is located.
+The review establishes: (a) the state of health-system interoperability practice and the client model it assumes; (b) the technical foundations of DHIS2, FHIR and terminology services relevant to agent mediation; (c) the Model Context Protocol (MCP) as specified, including its authorization provisions and their limits; (d) the security research on MCP and tool-using agents, including runtime enforcement; (e) the security and governance frameworks applicable to agentic access; (f) the normative instruments governing health data in Nepal and in comparative jurisdictions; and (g) the boundary between (a) and (d), where the gap is located.
 
-### 2.1.2 Search protocol
+### 2.1.2 Review design and search protocol
 
-**[TO BE EXECUTED — Stage 3.]** The protocol below is specified in advance so that it is reproducible and so that the review cannot be retrofitted to the conclusion.
+The review is a **structured narrative review** with a documented, reproducible search, not a systematic review. The distinction is stated because Chapter 3 originally planned a PRISMA 2020 systematic review (Page et al., 2021). That design was revised for two reasons. First, the literature most decisive for the gap — MCP security and agent runtime enforcement — is less than two years old and is published overwhelmingly as preprints and specifications, for which database-indexed screening counts would be misleadingly small. Second, the thesis needs the review to *locate* the gap and test whether it survives, which a targeted, critical review does adequately; it does not need to estimate an effect across studies.
 
 | Element | Specification |
 |---|---|
-| **Databases** | PubMed / MEDLINE; Scopus; IEEE Xplore; ACM Digital Library; Web of Science; Google Scholar (for coverage checking only, not as a primary source) |
-| **Grey literature** | Protocol specifications, standards documents, framework publications and national legal instruments, admitted under the criteria in §2.1.3 |
-| **Date range** | 2015–present for interoperability and health cybersecurity; **2023–present for MCP, agentic AI and LLM security**, reflecting the field's age |
-| **Languages** | English; Nepali for national legal and policy instruments |
-| **Search strings** | To be recorded verbatim in Appendix A, including database-specific syntax and date of execution |
-| **Screening** | Title/abstract screening, then full text; PRISMA 2020 flow diagram (Page et al., 2021) |
-| **Extraction** | Structured form recording: problem addressed, client model assumed, controls proposed, evaluation method, evidence strength, and gap relevance |
-| **Re-execution** | The MCP and agentic-AI searches are re-run in the final month of candidature (risk R-02) |
+| **Sources searched** | Web-indexed scholarly sources (arXiv, PubMed Central, publisher pages, DOAJ, ACM), specification publishers (modelcontextprotocol.io, hl7.org, genai.owasp.org, NIST), and Nepal government portals. Institutional databases (Scopus, Web of Science) were not available to this search; see limitations below |
+| **Date of execution** | 18 November 2026 |
+| **Date range** | 2015–2026 for interoperability and health cybersecurity; **2022–2026 for MCP, agentic AI and LLM security** |
+| **Search blocks** | (B1) MCP security and measurement; (B2) prompt injection and agent defenses; (B3) runtime policy enforcement and authorization for agents; (B4) LLM agents in clinical and EHR settings; (B5) DHIS2 and FHIR implementation literature, including Nepal; (B6) health-sector cybersecurity and insider access; (B7) standards and legal instruments. Query strings are recorded verbatim in Appendix A |
+| **Ordering** | B1 and B3 were executed first, because they determine whether the gap holds (risk R-02) |
+| **Inclusion** | Addresses one of objectives (a)–(g); identifiable author, date and stable identifier (DOI, arXiv id, or versioned specification URL) |
+| **Extraction** | For each source: problem addressed, client model assumed, controls proposed, evaluation method, evidence strength (peer-reviewed / preprint / specification / grey), and relevance to the gap |
+| **Re-execution** | B1 and B3 to be re-run immediately before submission, since both fields publish weekly |
 
-Indicative search concepts, to be combined with Boolean operators and database-specific controlled vocabulary:
+**Limitations of the search.** Without Scopus or Web of Science, coverage of the peer-reviewed health-informatics literature (B5, B6) is likely incomplete, and the review cannot claim saturation. The MCP and agent-security literature (B1–B3) is mostly preprints (§2.1.3). Both limitations are carried forward to §8.6.
 
-```
-(interoperability OR "health information exchange" OR FHIR OR HL7 OR DHIS2)
-  AND ("large language model" OR LLM OR "AI agent" OR "agentic" OR
-       "Model Context Protocol" OR "tool use" OR "function calling")
+### 2.1.3 Inclusion of grey literature and preprints
 
-("prompt injection" OR "indirect prompt injection" OR "excessive agency" OR
- "confused deputy") AND (health* OR clinical OR medical OR "patient data")
+The review admits non-peer-reviewed sources under stated criteria, because in this field the authoritative sources are frequently not peer-reviewed. Protocol specifications, standards and national legal instruments *are* the primary sources for what a protocol requires or what a law provides; a peer-reviewed paper describing them is secondary. Specifications are admitted where the source is (i) the authoritative publisher of the artifact described (HL7 for FHIR; the MCP maintainers for MCP; NIST for NIST frameworks; the Nepal Law Commission for Nepali statute), (ii) publicly retrievable and version-identifiable, and (iii) cited for what it specifies rather than for empirical claims.
 
-("zero trust" OR "least privilege" OR "data minimi[sz]ation" OR
- "audit log*" OR "access control") AND (LLM OR "AI agent" OR MCP)
-```
+**Preprints** (arXiv) are admitted for MCP and agent security, where they are the primary research record. They are labeled as preprints at first citation, their empirical claims are reported as the authors' own measurements, and no argument in this thesis rests on a single preprint.
 
-### 2.1.3 Inclusion of grey literature
-
-The review admits non-peer-reviewed sources under stated criteria, because in this field the authoritative sources are frequently not peer-reviewed. Protocol specifications, standards, and national legal instruments *are* the primary sources for what a protocol requires or what a law provides; a peer-reviewed paper describing them is secondary. Admitted where the source is: (i) the authoritative publisher of the artefact described (HL7 for FHIR; the MCP maintainers for MCP; NIST for NIST frameworks; the Nepal Law Commission for Nepali statute); (ii) publicly retrievable and version-identifiable; and (iii) cited for what it specifies rather than for empirical claims.
-
-**Vendor marketing material, undated blog posts and non-attributable secondary summaries are excluded.** Where an idea originates in grey literature but has entered general technical usage — the term *prompt injection* being the salient example — the review will trace and cite the original source, and will state its grey-literature status. **[SOURCE VERIFICATION REQUIRED — identify and verify the originating publication for the term "prompt injection" before citing it.]**
+Vendor marketing material, undated blog posts and non-attributable secondary summaries are excluded. One exception is made for the *origin of a term*: *prompt injection* was named by Willison (2022) in a dated blog post and studied empirically shortly afterwards by Perez and Ribeiro (2022) and, for the indirect form, by Greshake et al. (2023). The blog post is cited only for the naming, and its grey-literature status is stated here.
 
 ---
 
@@ -54,59 +42,62 @@ The review admits non-peer-reviewed sources under stated criteria, because in th
 
 ### 2.2.1 The interoperability problem and its levels
 
-**[REQUIRES STAGE 3 — establish the standard levels-of-interoperability framing (technical, syntactic, semantic, organisational) from a citable source rather than from general usage. Candidate sources include HIMSS and ISO definitions; verify current formulations and cite precisely.]**
+Lehne et al. (2019) frame interoperability as a precondition for digital medicine and distinguish four levels: **technical** (moving bytes between systems), **syntactic** (shared structure and format), **semantic** (shared meaning, carried by terminologies and ontologies) and **organizational** (shared processes, policies and governance across institutions). They note that published definitions draw these boundaries slightly differently; the four-level framing is adopted here as the most widely used.
 
-The distinction that matters for this thesis is between **semantic** interoperability — the concern of the terminology layer, and the reason the studied implementation includes an OCL connector — and what might be called **authority** interoperability: whether the permissions and accountability structures of one system survive transmission to another. The literature treats the former extensively. The latter is treated primarily in the context of federated identity and consent management, and, this review argues, not at all in the context of agent mediation.
+The levels expose a dimension the literature leaves implicit. Semantic interoperability is the concern of the terminology layer, and the reason the studied implementation includes an OCL connector. But the property this thesis is concerned with — whether the *permissions and accountability* attached to data in one system survive when the data are reached through another — belongs to the organizational level. This thesis calls it **authority interoperability**. It is treated in the literature mainly through federated identity and consent management, and, as §2.4 and §2.8 show, only recently and partially in the context of agent mediation.
 
 ### 2.2.2 DHIS2
 
-DHIS2 is an open-source health management information system platform, used as the national HMIS in a large number of countries. **[REQUIRES STAGE 3 — cite the current authoritative figure for national deployments from DHIS2's own documentation or a peer-reviewed source; do not use the round number in general circulation without verification.]**
+DHIS2 is an open-source health management information system platform used as a national HMIS in many low- and middle-income countries. **[SOURCE VERIFICATION REQUIRED — the current national-deployment figure must be cited from DHIS2's own dated documentation; the round number in general circulation is not used.]**
 
-Architecturally, the features relevant to this research are:
+The implementation literature is substantial and consistently identifies the same strengths and the same weaknesses. Dehnavieh et al. (2019) synthesized 20 studies from 11 countries and grouped DHIS2's strengths into data management and economic themes, and its operational challenges into eleven themes including funding, communication infrastructure, training and **data security**. Byrne and Sæbø (2022), in a scoping review of more than 500 documents, found that DHIS2 data are used for decision-making but that the published record describes that use in little detail, and observed a recurring tension between centralized and decentralized access to data.
 
-- **The Web API.** A comprehensive REST interface covering metadata, data values, analytics and tracker domains. This is the surface the studied implementation consumes.
-- **Metadata model.** Data elements, indicators, datasets, programmes, category combinations, and the organisational-unit hierarchy. Identifiers are opaque UIDs, which is why the implementation includes name-to-UID resolution — a design decision with security consequences examined in §4.4.
-- **The organisational-unit hierarchy.** The principal scoping mechanism. A user's data access is bounded by their assigned organisational units. **This is the property that agent mediation collapses**, and its preservation is a core requirement in §4.5.
-- **Sharing and access control.** Per-object sharing settings with user and user-group granularity, plus role-based authorities. In the studied programme, sharing is configured to a named counsellor user group with public access set to none — an appropriately restrictive configuration that a superuser service credential entirely bypasses.
-- **Tracker.** Tracked entity instances, enrolments, programme stages and events — the individual-level data model. The studied counselling programme uses five stages and 160 data elements over 19,699 enrolled entities.
-- **Analytics.** Pre-aggregated query surface, returning aggregate values. Its aggregate nature is what places the analytics tools in the T1 risk tier in §4.8.
-- **Audit.** DHIS2 maintains audit records; their granularity and the identity they record are examined in §7.6 as the comparator for the accountability-completeness construct.
+**Nepal.** The Ministry of Health and Population (MoHP) adopted DHIS2 as the national HMIS platform in 2016. Recent provincial studies report the same pattern as the international literature: in Gandaki Province, health professionals described DHIS2 as supporting evidence-based decisions while parallel reporting systems increased workload and threatened data quality (Bhatt et al., 2024); a desk review of 2021/22 data from 1,047 facilities in Lumbini Province documented persistent incompleteness and inconsistency in routine maternal, newborn and child health data (PLOS ONE, 2024 **[VERIFY author list]**). These studies concern data quality and use, not access governance; none examines how DHIS2's access model behaves when data are reached through an intermediary.
 
-**[REQUIRES STAGE 3 — peer-reviewed literature on DHIS2 implementation, data quality and interoperability, particularly in LMIC contexts. This body of work exists and is substantial; it must be reviewed properly rather than gestured at.]**
+The architectural features relevant to this research are:
+
+- **The Web API** — a REST interface covering metadata, data values, analytics and tracker domains; the surface the studied implementation consumes.
+- **The metadata model** — data elements, indicators, datasets, programs and the organizational-unit hierarchy, addressed by opaque UIDs. The implementation's name-to-UID resolution has security consequences examined in §4.4.
+- **The organizational-unit hierarchy** — the principal scoping mechanism: a user's data access is bounded by assigned organizational units. **This is the property that agent mediation through a shared service account collapses**, and its preservation is a core requirement (§4.5). The evaluation reproduces the collapse directly: without the governance layer, a provincial data manager's `USER_ORGUNIT` query resolves against the service account and returns the national total (§7.4).
+- **Sharing and authorities** — per-object sharing with user and user-group granularity, plus role-based authorities; bypassed entirely by a superuser service credential.
+- **Tracker** — individual-level data (tracked entities, enrollments, program stages, events).
+- **Analytics** — the pre-aggregated query surface, which places analytics tools in tier T1 (§4.8).
 
 ### 2.2.3 HL7 FHIR
 
-FHIR is the current HL7 interoperability standard, structured around modular *resources* accessed through a RESTful API. Features relevant here:
+FHIR is HL7's current interoperability standard, organized around modular *resources* accessed through a RESTful API. Release 5 (version 5.0.0, published March 2023) is the release this thesis builds against (HL7 International, 2023a). Ayaz et al. (2021), reviewing 80 studies, found FHIR adopted across clinical data exchange, mobile health and research, with open challenges in data migration, implementation models and security.
 
-- **Resources and the REST API.** Typed resources with defined search parameters; `Patient`, `Observation`, `Encounter`, `Condition`, `Immunization`, `Consent` and `Provenance` are directly relevant to the studied use cases.
-- **Bundles and pagination.** Search returns bundles with continuation links; the implementation's client follows these, which creates an unbounded-retrieval risk addressed in §4.4.
-- **Operations.** `$validate`, and notably `Patient/$everything`, which returns a patient's complete compartment. This single operation is the clearest instance of the disclosure problem in §1.4.3.
-- **Profiles and implementation guides.** Constraint and extension mechanisms. The candidate's ecosystem includes a FHIR IG defining sixteen profiles, three CodeSystems including a tele-call consent system, and NamingSystems including one for counselling identifiers — the artefact that would permit cross-system identity resolution.
-- **Security.** FHIR does not itself define an authorisation model, delegating to external frameworks. The `AuditEvent` resource provides an audit representation; the `Consent` resource represents patient permissions. **Both exist in the candidate's ecosystem and neither is enforced by any component** — a finding that motivates requirements in §4.6.
-- **SMART on FHIR.** The dominant delegated-authorisation framework for FHIR applications, providing OAuth 2.0-based scoped access with defined scope syntax. **This is the nearest existing solution to the problem this thesis addresses and functions as its principal comparator (§8.4).**
+Features relevant here:
 
-**[SOURCE VERIFICATION REQUIRED — cite the specific FHIR release (R5) and the SMART App Launch IG version, both dated.]**
+- **Resources and search** — typed resources with defined search parameters; `Patient`, `Observation`, `Encounter`, `Condition`, `Consent`, `Provenance` and `AuditEvent` are directly relevant.
+- **Bundles and pagination** — search returns bundles with continuation links; a client that follows them creates an unbounded-retrieval risk (§4.4).
+- **Operations** — notably `Patient/$everything`, which returns a patient's complete compartment: the clearest instance of the disclosure problem in §1.4.3.
+- **Security resources** — FHIR does not define an authorization model; it delegates to external frameworks. It provides `AuditEvent` for audit and `Consent` for patient permissions, including purpose-of-use and actor provisions. Consent is *represented* by the standard but *enforced* only if some component chooses to evaluate it — which is what the governance layer does (§5.5, §6.6).
+- **SMART App Launch** — the dominant delegated-authorization framework for FHIR applications, providing OAuth 2.0-based scoped access with patient, user and system scope contexts (HL7 International, 2023b, version 2.2.0). **It is the nearest existing solution to the problem this thesis addresses and the principal comparator (§2.5.4, §8.4).**
 
 ### 2.2.4 Terminology services
 
-Semantic comparability requires shared terminology. The relevant infrastructure comprises international terminologies (SNOMED CT, ICD-11, LOINC), national and local dictionaries, and the mapping relationships between them. Open Concept Lab is an open-source terminology management platform; Nepal operates a national OCL instance publishing both international terminologies and national dictionaries.
+Semantic comparability requires shared terminology: international code systems (SNOMED CT, ICD-11, LOINC), national and local dictionaries, and mappings between them. Open Concept Lab (OCL) is an open-source terminology management platform; Nepal operates a national OCL instance publishing international terminologies alongside national dictionaries. **[SOURCE VERIFICATION REQUIRED — cite the OCL API documentation version and the Nepal OCL instance URL with access date.]**
 
-For this thesis, terminology occupies an unusual position. It is the **least** sensitive data in the system — public, read-only, containing no personal information — and therefore the lowest governance priority. But it is a plausible **injection vector**: terminology concept descriptions are free text retrieved into an agent's context, and a compromised or maliciously authored concept description is a route by which instructions could enter. The architecture accordingly treats terminology as tier T0 for authorisation purposes while subjecting it to the same response-gate provenance tagging as clinical data (§5.7).
+Terminology occupies an unusual position in this thesis. It is the **least** sensitive data in the system — public, read-only, without personal information — and so the lowest authorization priority. But it is a plausible **injection vector**: concept descriptions are free text retrieved into an agent's context, and a maliciously authored description is a route by which instructions could enter (Greshake et al., 2023). The architecture therefore places terminology in tier T0 for authorization while subjecting it to the same provenance and taint handling as clinical data (§5.7).
 
-### 2.2.5 Interoperability approaches compared
+### 2.2.5 National interoperability policy in Nepal
+
+The MoHP's National e-Health Strategy (Ministry of Health and Population, 2017) identifies the absence of standards and uniform codes as the reason most national systems lack functional linkages, and places *standards and interoperability* together with *legislation, policy and compliance* under its governance pillar. It does not address access by automated or AI intermediaries — unsurprisingly for a 2017 document — and **[REQUIRES MY DATA — confirm whether MoHP has issued later digital-health or health-data governance guidance (e.g., a national FHIR implementation guide or data-exchange directive) and cite it]**.
+
+### 2.2.6 Interoperability approaches compared
 
 **Table 2.1 — Interoperability approaches and their assumed client model**
 
-| Approach | Client model assumed | Authorisation | Audit | Suits agent mediation? |
+| Approach | Client model assumed | Authorization | Audit | Suits agent mediation? |
 |---|---|---|---|---|
 | Direct API integration | Fixed application | Backend-enforced, per service account | Backend | No — collapses per-user authority |
-| Mediation engine (e.g. OpenHIM-class) | Fixed application | Channel-level | Mediator + backend | Partially — no per-tool or per-task granularity |
-| SMART on FHIR | Registered, reviewed application | Delegated per-user, scoped | Backend `AuditEvent` | **Closest existing** — but presumes fixed client behaviour |
-| Conventional API gateway | Fixed application | Policy at gateway | Gateway | Partially — no response-side minimisation, no injection model |
-| **MCP (as specified)** | Any conformant client | Transport-level only | Not specified | **No — the gap this thesis addresses** |
-| **Proposed layer (Ch. 5)** | Non-deterministic agent | Per-user, per-tool, per-task | Mediation-layer, semantically complete | Designed for it |
-
-**[REQUIRES STAGE 3 — populate the mediation-engine row from primary documentation, and verify whether comparable agent-mediation work exists that should be added as a row.]**
+| Interoperability mediator (OpenHIE-style) | Fixed application | Channel-level | Mediator + backend | Partially — no per-tool or per-task granularity **[VERIFY against OpenHIM documentation]** |
+| SMART on FHIR | Registered, reviewed application | Delegated per-user, scoped | Backend `AuditEvent` | **Closest existing** — but presumes fixed client behavior and a single FHIR backend |
+| Conventional API gateway | Fixed application | Policy at gateway | Gateway | Partially — no response-side minimization, no injection model |
+| **MCP 2025-11-25 (as specified)** | Any conformant client | OAuth 2.1 at the transport, optional; stdio unspecified | Not specified | **No** (§2.3.2) |
+| Generic MCP/agent runtime enforcement (§2.4.4) | Non-deterministic agent | Per tool call, rule-based | Hash-chained log (some) | Partially — domain-neutral; no patient, organizational-unit or consent semantics |
+| **Proposed layer (Ch. 5)** | Non-deterministic agent | Per user, per tool, per patient, per purpose, consent-aware | Mediation-layer, per-patient reconstructible | Designed for it |
 
 ---
 
@@ -114,48 +105,96 @@ For this thesis, terminology occupies an unusual position. It is the **least** s
 
 ### 2.3.1 Architecture and primitives
 
-**[SOURCE VERIFICATION REQUIRED — this section must be written from the current specification text at `modelcontextprotocol.io`, with the revision identifier and date recorded. The description below reflects the protocol's general structure and must be verified line by line before submission.]**
+This thesis builds against the **MCP specification revision 2025-11-25** (Model Context Protocol, 2025), which is the revision implemented by the pinned SDK (`mcp` 1.29.0, `LATEST_PROTOCOL_VERSION = "2025-11-25"`). A later revision, **2026-07-28** (Model Context Protocol, 2026), was published after the artifact was built; its consequences are discussed in §2.3.4.
 
-MCP defines a client–server architecture in which a *host* application instantiates *clients*, each maintaining a stateful session with a *server*. Servers expose three primitives:
+MCP defines a client–server architecture in which a *host* application instantiates *clients*, each connected to a *server*. Servers expose three primitives:
 
-- **Tools** — model-invocable operations with declared input schemas. The unit of action, and the unit at which this thesis proposes authorisation.
-- **Resources** — retrievable context addressed by URI, application-controlled rather than model-invoked.
-- **Prompts** — reusable, parameterised workflow templates, user-selected.
+- **Tools** — model-invocable operations with declared input schemas. The unit of action, and the unit at which this thesis places authorization.
+- **Resources** — retrievable context addressed by URI, selected by the application rather than invoked by the model.
+- **Prompts** — reusable, parameterized templates selected by the user.
 
-The studied implementation registers sixty-one tools, four resources and six prompts, and supports both stdio (local) and streamable-HTTP (remote) transports. The transport distinction is security-relevant: a local stdio server inherits the desktop user's context, whereas a remote HTTP server is a network-reachable service requiring its own authentication.
+The studied implementation, at the evaluated revision (`v1-governance`), registers 63 tools, 5 resources (4 static and 1 template) and 7 prompts, over both stdio and streamable-HTTP transports. The transport distinction is security-relevant: a local stdio server inherits the desktop user's context, whereas a remote HTTP server is a network-reachable service requiring its own authentication.
 
-### 2.3.2 Authorisation provisions and their limits
+### 2.3.2 Authorization provisions and their limits
 
-**[SOURCE VERIFICATION REQUIRED — characterise the current authorisation specification precisely, from the specification.]**
+In the 2025-11-25 revision, authorization is **optional**, applies to HTTP-based transports, and follows the OAuth 2.1 resource-server pattern: the MCP server validates access tokens issued for it and must not pass a client's token through to upstream services. Implementations using stdio are directed not to follow the authorization specification and instead to obtain credentials from the environment.
 
-The essential analytical point for this thesis, to be substantiated against the specification text: the protocol's authorisation provisions address **session establishment** — whether a client may connect to a server, and with what credentials. They do not address:
+These provisions address **who may connect to a server and with what token**. They do not address:
 
-1. whether a *particular acting human* may invoke a *particular tool*;
+1. whether a *particular acting human* may invoke a *particular tool* on a *particular record*;
 2. how much data a tool response should contain relative to the task;
-3. whether content returned by a tool may influence subsequent agent behaviour;
+3. whether content returned by a tool may influence subsequent agent behavior;
 4. what record of the interaction must be retained.
 
-Items (1)–(4) are the subject matter of Chapters 5–7, and the extent to which each can be enforced within the specification is precisely RQ3.
+Errico et al. (2025, preprint) reach the same reading: the protocol specifies communication mechanisms but does not itself enforce authentication, authorization or access-control policy, and they recommend a gateway acting as a single enforcement point. Items (1)–(4) are the subject of Chapters 5–7, and the extent to which each can be enforced within the specification is RQ3.
 
 ### 2.3.3 Ecosystem and its security posture
 
-**[REQUIRES STAGE 3 — survey published MCP servers exposing health data and characterise their security posture systematically. A structured survey of public MCP health servers would be a genuinely valuable and readily executable addition, and would strengthen the claim in §1.10 that such servers are "being built now, largely without these controls" — which is currently an assertion rather than a finding.]**
+The claim in §1.10 that MCP servers are "being built now, largely without these controls" can now be stated as a finding of other researchers rather than as an assertion:
 
-This is recommended as a discrete piece of empirical work. It is achievable within the review phase, requires no ethics approval, and would convert a rhetorical claim into evidence.
+- **Authentication is frequently absent.** Zhou et al. (2026, preprint) identified 7,973 live remote MCP servers and found that 40.55% exposed tools without any authentication; every one of the 119 OAuth-enabled servers they could test had at least one flaw.
+- **Authorization is frequently not bound to the caller.** Huang et al. (2026, preprint) measured 6,137 servers and found 46.4% exhibiting *caller identity confusion*: authorization missing, cached or reused across callers, so that one authorization decision implicitly grants access to other, potentially untrusted callers. They also report that many servers do not enforce authorization at the level of the individual tool. This is precisely the failure mode of the studied baseline, in which every invocation runs under one service account (§4.4).
+- **Server code carries MCP-specific vulnerabilities.** A static analysis of 1,899 open-source servers found general vulnerabilities in about 7.2% and MCP-specific tool poisoning in 5.5% (Hasan et al., 2025, preprint **[VERIFY author list]**).
+- **Agents can be steered into harmful tool use.** Radosevich and Halloran (2025, preprint) showed that leading models can be induced through MCP tools to execute malicious code, establish remote access and steal credentials.
+- **Taxonomies.** Hou et al. (2025, preprint) organize threats across the MCP server lifecycle and attacker types; Gaire et al. (2025, preprint) argue that in MCP the conventional separation of security from safety breaks down, because an epistemic error by the model and an unauthorized action can be indistinguishable in effect.
+
+No measurement study located by this search examines health-data MCP servers specifically. **A structured survey of published health MCP servers remains a recommended addition** (§9.6); it requires no ethics approval.
+
+### 2.3.4 The 2026-07-28 revision
+
+The 2026-07-28 revision changes the protocol in three ways that bear directly on this thesis (Model Context Protocol, 2026):
+
+1. **Statelessness.** The protocol moves from a stateful, session-based design to stateless request/response. The governance layer's injection defense keys *taint* to the session (§5.7, §6.6); under the new revision, the unit that carries taint must be redefined (for example, to a conversation or task identifier supplied by the host). This is recorded in the specification-limitation register as a forward-compatibility finding.
+2. **Routable method and tool names.** Streamable-HTTP requests must carry `Mcp-Method` and `Mcp-Name` headers, which the maintainers describe as allowing gateways to route and authorize on headers. This makes an external, per-tool enforcement point easier to build without the private-SDK interception the prototype relies on (SL-01).
+3. **Tighter token rules.** Clients must send RFC 8707 resource indicators; servers must accept only tokens issued for them and must not pass tokens through; confused-deputy risks for proxy servers are named explicitly; scope challenges may be computed per operation from the request's arguments.
+
+None of these provisions supplies patient-level scope, task-bounded disclosure, consent evaluation or a retention obligation. The gap in items (1)–(4) of §2.3.2 therefore persists across both revisions, while the mechanics available for closing it improve.
 
 ---
 
-## 2.4 AI agents in healthcare
+## 2.4 AI agents, tool use and their security
 
-### 2.4.1 Capability literature
+### 2.4.1 Language models in clinical settings
 
-**[REQUIRES STAGE 3 — this body of literature is large and growing rapidly. The review must cover LLM performance on clinical tasks, documented failure modes including hallucination, and evaluation methodology. The critical analytical move for this thesis: note that this literature overwhelmingly evaluates *models*, and treats the access architecture around them as given. That observation is a load-bearing part of the gap statement in §2.8 and must be evidenced, not asserted.]**
+Large language models encode substantial clinical knowledge: Singhal et al. (2023) reported 67.6% accuracy on US licensing-style questions for Flan-PaLM, while human evaluation exposed gaps that left Med-PaLM short of clinicians. Thirunavukarasu et al. (2023) review deployments that are "impressive but mixed" and identify accuracy, bias and accountability as unresolved.
 
-### 2.4.2 Agentic systems and tool use
+This literature evaluates **models** — their answers, their errors, their calibration. The access architecture around the model is assumed. That observation is load-bearing for the gap: a model that answers correctly can still be given data it should not see, and nothing in a model-level evaluation detects that.
 
-**[REQUIRES STAGE 3 — literature on tool-using agents, planning, and multi-step autonomy; and specifically on the security implications of granting models the ability to act rather than only to generate.]**
+### 2.4.2 Tool-using agents in EHR settings
 
-### 2.4.3 The boundary this thesis maintains
+The shift from generating text to acting is recent and well documented. ReAct interleaves reasoning traces with actions against external environments (Yao et al., 2023), and Toolformer showed that models can learn to call external APIs themselves (Schick et al., 2023). In health, MedAgentBench placed agents in a FHIR-compliant virtual EHR with 300 physician-written tasks over 100 patient profiles and found them "not yet ready to serve as highly reliable agents", with retrieval easier than actions that write or modify (Jiang et al., 2025). LLM on FHIR let patients query their own FHIR records through a model and identified the need for precise filtering of health data as a challenge (Schmiedmayer et al., 2024, preprint).
+
+The pattern across this work is that the agent is given an endpoint and evaluated on whether it completes the task. **Who the agent acts for, what it is permitted to see, and what it leaves behind are outside the evaluation.** Where MCP is used in health — for example Shehab's (2025, preprint) privacy-oriented multilingual health agent framework — privacy is addressed through data handling within the application rather than through authorization bound to the acting clinician and the patient record. **[VERIFY: confirm from the full text which privacy controls Shehab implements and whether they are evaluated.]**
+
+### 2.4.3 Prompt injection
+
+Prompt injection — input that causes a model to abandon its instructions — was named by Willison (2022) and demonstrated systematically through goal-hijacking and prompt-leaking attacks by Perez and Ribeiro (2022). Greshake et al. (2023) introduced **indirect** prompt injection, in which the attacker never addresses the model: instructions are planted in content an application later retrieves. Their central observation, that LLM-integrated applications "blur the line between data and instructions", is the threat this thesis's response gate and taint rule address.
+
+Benchmarks have followed. InjecAgent assembled 1,054 test cases across 17 user tools and 62 attacker tools for single-step tool-integrated agents (Zhan et al., 2024); AgentDojo provides a stateful, extensible environment for multi-step tasks and found that existing attacks break some security properties but not all (Debenedetti et al., 2024). These benchmarks evaluate model-and-defense combinations in general-purpose domains (email, banking, travel); none involves health records, patient scope or consent.
+
+Two conclusions follow for this thesis. First, defenses that rely on the model recognizing an injection are probabilistic; Errico et al. (2025) and Debenedetti et al. (2025) both argue for controls outside the model. Second, the evaluation in Chapter 7 deliberately uses a scripted agent, so it measures the *enforcement layer's* response to an injected instruction reaching it, not a model's susceptibility. That deviation is declared in §3.4 and §8.6.
+
+### 2.4.4 Runtime enforcement for agents
+
+The closest adjacent work is a fast-growing body of research on enforcing policy *outside* the model, at the boundary where the agent acts. It is the body of work that most directly tests whether this thesis's gap survives.
+
+- **Control-flow and data-flow separation.** CaMeL extracts the control flow from the trusted user query, so that retrieved data cannot change which tools are called, and tracks provenance through capability metadata enforced by a custom interpreter; on AgentDojo it completed 77% of tasks with provable security against 84% undefended (Debenedetti et al., 2025, preprint).
+- **Programmable privilege control.** Progent restricts agents to the tool calls a task requires using a JSON-Schema-based policy language, reducing attack success on the Agent Security Bench from 70.3% to 7.3% with automatically generated policies and to 0% with manual policies (Shi et al., 2025, preprint).
+- **Rule-based runtime constraints.** AgentSpec specifies constraints as trigger–predicate–enforcement rules over agent actions, with millisecond overheads (Wang, Poskitt & Sun, 2026 **[VERIFY venue]**).
+- **Enforcement at the MCP tool-call boundary.** Wang, Zhu and Li (2026), in the peer-reviewed journal *Electronics*, place a policy enforcement point at the MCP tool-call boundary, with declarative rules over a cross-step information-flow label system (source integrity, data sensitivity) and a synchronous SHA-256 hash-chained audit log, reporting a sub-millisecond overhead over a real stdio transport.
+- **Authorization models for delegation.** Ibrahim and Li (2026, preprint) argue that existing identity and access management lacks executable primitives for recursive delegation and dynamic scope, and propose a compositional overlay on relationship-based access control.
+
+**This literature substantially narrows the gap as originally stated.** A policy enforcement point at the tool-call boundary, information-flow (taint) labeling of retrieved content, and a hash-chained audit log have each been proposed and evaluated before or alongside this thesis, and these mechanisms cannot be claimed as novel here. What the located work does **not** contain is:
+
+1. **Domain-bound authorization** — binding each call to the authenticated *acting human* and to their *organizational-unit and patient scope* across heterogeneous backends, rather than to a tool allow-list;
+2. **Consent as an enforcement input** — evaluating FHIR `Consent` before and after the call, with a break-glass path that requires human approval;
+3. **Task-bounded disclosure** — response-side minimization by declared purpose, rather than only call-side blocking;
+4. **Per-patient accountability** — an audit that lets a data subject's access history be reconstructed (PR-04), not only one that is tamper-evident;
+5. **Evaluation against a real baseline in a health setting** — a v0/v1 comparison on a working DHIS2 + FHIR + terminology server, with the false-positive cost on legitimate clinical and program workloads measured rather than assumed.
+
+The general-purpose systems are evaluated on general-purpose benchmarks; the health-agent systems are evaluated on task completion. The intersection is where the contribution now sits (§2.8.2).
+
+### 2.4.5 The boundary this thesis maintains
 
 Throughout, this research distinguishes **AI-generated information** from **clinical decision-making or autonomous clinical action**. The prototype produces the former. No claim of clinical safety, decision support or diagnostic capability is made anywhere in this thesis, and a prototype functioning technically is not evidence of clinical safety. This boundary is a stated requirement (§4.6) rather than a disclaimer appended after the fact.
 
@@ -163,35 +202,40 @@ Throughout, this research distinguishes **AI-generated information** from **clin
 
 ## 2.5 Security frameworks
 
-Four frameworks are used analytically. The selection is deliberately constrained: an initial framing of this research considered fourteen candidate frameworks, and that number was reduced on the grounds that breadth of framework citation is not evidence of rigour and reads as padding.
+Four frameworks are used analytically. The selection is deliberately constrained: an initial framing considered fourteen candidate frameworks, reduced on the grounds that breadth of framework citation is not evidence of rigor.
 
 ### 2.5.1 NIST AI Risk Management Framework
 
-NIST AI 100-1 (NIST, 2023) structures AI risk management around four functions: GOVERN, MAP, MEASURE and MANAGE. It is used here as the organising structure for AI-specific risk, and its functions map onto the artefact's layers: GOVERN to policy definition, MAP to the threat register (Ch. 4), MEASURE to the evaluation design (Ch. 7), and MANAGE to the enforcement and approval components (Ch. 5).
+NIST AI 100-1 (National Institute of Standards and Technology, 2023) organizes AI risk management into four functions — GOVERN, MAP, MEASURE and MANAGE. It is used here as the organizing structure for AI-specific risk: GOVERN maps to policy definition, MAP to the threat register (Ch. 4), MEASURE to the evaluation design (Ch. 7), and MANAGE to the enforcement and approval components (Ch. 5).
 
 ### 2.5.2 OWASP Top 10 for LLM Applications
 
-The most widely adopted threat taxonomy specific to LLM applications, covering prompt injection, sensitive information disclosure, excessive agency and related classes. It is used as the threat taxonomy against which the register in §4.7 is mapped, ensuring the threat model is grounded externally rather than invented.
-
-**[SOURCE VERIFICATION REQUIRED — the list has been revised since first publication. Cite the exact version and year used, and note that entry numbering differs between versions.]**
+The OWASP list is the most widely used threat taxonomy specific to LLM applications. This thesis uses the **2025 edition** (OWASP Foundation, 2024), whose entries include LLM01:2025 Prompt Injection, LLM02:2025 Sensitive Information Disclosure and LLM06:2025 Excessive Agency — the last defined through excessive functionality, permissions and autonomy, and mitigated by limiting tools and permissions to the minimum necessary. A 2026 edition was published in August 2026, informed for the first time by real-world incidents; prompt injection and sensitive information disclosure keep the first two positions, and excessive agency rises to third. The threat register (§4.7) cites only LLM01, whose meaning is unchanged between editions. **[VERIFY: confirm the 2025 edition's publication date and the 2026 edition's numbering from genai.owasp.org before final submission.]**
 
 ### 2.5.3 Zero Trust Architecture (NIST SP 800-207)
 
-Rose, Borchert, Mitchell and Connelly (2020) specify zero trust as an architectural approach eliminating implicit trust and evaluating every access request individually, with an explicit separation between a policy decision point and a policy enforcement point.
+Rose et al. (2020) specify zero trust as an architecture that removes implicit trust and evaluates every access request individually, separating a policy decision point (PDP) from a policy enforcement point (PEP). This is the named justification for the central design decision in Chapter 5.
 
-This is the **named justification for the central design decision** in Chapter 5. It also frames the thesis's principal analytical extension: zero trust presumes a subject whose identity and attributes can be established and whose intent, once authenticated and authorised, is stable for the duration of a request. An agent's intent is not stable, because it can be rewritten by the data returned by the very request being authorised. §5.7 argues that this is why response-side control is architecturally necessary rather than optional — an extension of zero trust rather than an application of it.
+It also frames the thesis's principal analytical extension. Zero trust presumes a subject whose identity and attributes can be established and whose intent, once authorized, is stable for the duration of a request. An agent's intent is not stable: it can be rewritten by the data returned by the very request being authorized (Greshake et al., 2023). §5.7 argues that this is why response-side control and taint propagation are architecturally necessary — an extension of zero trust, consistent with the information-flow approaches of §2.4.4, rather than a simple application of it.
 
 ### 2.5.4 SMART on FHIR as comparator
 
-Treated as the nearest existing solution rather than as background. The comparison in §8.4 must answer directly: *if SMART on FHIR already provides delegated, scoped, per-user authorisation for FHIR, why is it not sufficient?* The anticipated answer, to be substantiated: SMART authorises a **registered application whose behaviour is fixed and reviewable**, scopes are resource-type-granular rather than task-granular, it addresses only FHIR and not the heterogeneous multi-backend case, and it contains no response-side minimisation and no model of instruction-bearing data. Each of these must be verified against the specification rather than assumed.
+SMART App Launch 2.2.0 is treated as the nearest existing solution rather than as background. It provides delegated, OAuth-based access with patient-, user- and system-level scopes and a launch context that can fix the patient in view. The comparison in §8.4 must answer directly why it is not sufficient. The answer this review supports, to be confirmed clause by clause against the IG text:
+
+- SMART authorizes a **registered application** whose behavior is reviewed at registration; an agent's sequence of calls is chosen at run time and can be redirected by retrieved content.
+- Scopes are **resource-type-granular**; they do not express task or purpose.
+- SMART addresses **FHIR only**; the studied setting also includes DHIS2, whose organizational-unit model has no SMART equivalent.
+- It contains **no response-side minimization** and **no model of instruction-bearing data**.
+
+The 2026-07-28 MCP revision's per-operation scope challenges (§2.3.4) move MCP closer to SMART's model, but neither supplies the four properties above.
 
 ### 2.5.5 Frameworks considered and set aside
 
-For transparency, and to pre-empt the question: NIST CSF 2.0, NIST SSDF (SP 800-218), ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 42001 and ISO/IEC 23894 were each considered. SSDF is cited once in §5.9 in respect of secure development practice. ISO/IEC 42001 and 23894 are cited in §2.6 as the standards-track counterparts to NIST AI RMF. The remainder are not used analytically, on the grounds that citing a framework without applying it is decorative.
+NIST CSF 2.0, NIST SSDF (SP 800-218), ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 42001 and ISO/IEC 23894 were each considered. SSDF is cited once in §5.9 for secure development practice. ISO/IEC 42001 and 23894 are cited in §2.6 as the standards-track counterparts to the NIST AI RMF. The remainder are not used analytically, because citing a framework without applying it is decorative.
 
-**CISA** publishes relevant guidance — Secure by Design, the Zero Trust Maturity Model, cross-sector performance goals — but is a government agency rather than a standards body, and its publications are not peer-reviewed. Where used, specific named documents are cited; **"CISA" is not cited as a framework**. The acronym collision with ISACA's Certified Information Systems Auditor credential is noted, and the intended referent is stated explicitly at first use.
+**CISA** (the US Cybersecurity and Infrastructure Security Agency) publishes relevant guidance — Secure by Design and the Zero Trust Maturity Model — but is a government agency rather than a standards body. Where used, specific named documents are cited; "CISA" is not cited as a framework, and the collision with ISACA's *Certified Information Systems Auditor* credential is noted.
 
-**AAISM** was considered and is not used analytically. **[SOURCE VERIFICATION REQUIRED — the acronym is understood to denote ISACA's Advanced in AI Security Management credential, introduced circa 2025. Verify the exact designation, issuing body, date, and whether a citable public body of knowledge exists.]** A professional certification's body of knowledge is a weak academic source, is frequently paywalled — making verification by an examiner impossible — and in this case appears to restate content available from NIST AI RMF and ISO/IEC 42001 as primary sources. Where the professional consolidation of AI security management is relevant, it is noted once in §2.6 and carried substantively by the standards.
+**AAISM**, ISACA's AI security management credential, was considered and is not used analytically. A professional certification's body of knowledge is frequently paywalled, which prevents an examiner from verifying it, and the relevant content is available from the NIST AI RMF and ISO/IEC 42001 as primary sources. **[SOURCE VERIFICATION REQUIRED — confirm the credential's exact title and launch year from isaca.org if it is mentioned at all; otherwise delete this paragraph.]**
 
 ---
 
@@ -199,26 +243,28 @@ For transparency, and to pre-empt the question: NIST CSF 2.0, NIST SSDF (SP 800-
 
 **Table 2.3 — Normative instruments and their applicability**
 
-| Instrument | Status in this study | Applicability to the study context |
+| Instrument | Status in this study | Applicability |
 |---|---|---|
-| **Nepal Individual Privacy Act, 2075 (2018)** | **Primary — the law of the jurisdiction in which the studied systems operate and the data subjects reside** | Directly applicable **[SOURCE VERIFICATION REQUIRED — obtain the official Nepal Law Commission text; verify current status, health-data provisions, and any implementing regulations]** |
-| **Electronic Transactions Act, 2063 (2008)** (Nepal) | Primary | **[SOURCE VERIFICATION REQUIRED]** |
-| MoHP eHealth / HIS governance guidance | Primary if it exists | **[REQUIRES MY DATA — the candidate is far better placed to source this than a literature search is]** |
-| **GDPR** (Regulation (EU) 2016/679) | Comparative reference; requirement source | **Limited** — engaged only via EU-resident data subjects. Plausibly relevant given documented diaspora service users (use case UC-22), which merits one honest paragraph and not a chapter |
-| **HIPAA Security Rule** (45 CFR Part 164, Subpart C) | Comparative reference; requirement source | **Does not apply in Nepal.** Used as a well-specified international reference model for technical safeguards, and stated as such wherever cited |
-| ISO/IEC 42001:2023; ISO/IEC 23894:2023 | Standards-track counterparts to NIST AI RMF | Voluntary; cited for AI management and risk vocabulary |
+| **Individual Privacy Act, 2075 (2018)** (Nepal) | **Primary** — the law of the jurisdiction in which the studied systems operate and the data subjects reside | Directly applicable. Secondary summaries consistently describe health and physical or mental condition as sensitive personal information, restrict its processing to purposes such as diagnosis, treatment and emergency, and require consent for disclosure. **[SOURCE VERIFICATION REQUIRED — these provisions must be read and cited section by section from the official Nepal Law Commission text; secondary summaries disagree on section numbers.]** |
+| **Electronic Transactions Act, 2063 (2008)** (Nepal) | Primary | Governs electronic records and unauthorized access to computer systems. **[SOURCE VERIFICATION REQUIRED — official text]** |
+| **National e-Health Strategy 2017** (MoHP) | Primary policy | Standards and interoperability as a governance pillar (§2.2.5) |
+| **GDPR** (Regulation (EU) 2016/679) | Comparative reference; requirement source | Limited — engaged only via EU-resident data subjects (diaspora users, UC-22) |
+| **HIPAA Security Rule** (45 CFR Part 164, Subpart C) | Comparative reference; requirement source | Does not apply in Nepal; used as a well-specified reference model for technical safeguards, including audit controls |
+| ISO/IEC 42001:2023; ISO/IEC 23894:2023 | Standards-track counterparts to the NIST AI RMF | Voluntary; cited for AI management and risk vocabulary |
 
-**Methodological position, stated once and adhered to throughout:** these instruments are used as **sources of design requirements**. The thesis does not assert compliance with, or certification under, any of them. Compliance is a determination made by a regulator or auditor about a deployed system in an organisational context, not a property a thesis can confer on an architecture.
+**Methodological position, stated once and adhered to throughout:** these instruments are used as **sources of design requirements**. The thesis does not assert compliance with, or certification under, any of them. Compliance is a determination made by a regulator or auditor about a deployed system in an organizational context, not a property a thesis can confer on an architecture.
 
-The decision to anchor the normative analysis in Nepali law rather than in the more commonly cited American and European instruments is deliberate. The data subjects are Nepali; the systems run on Nepali infrastructure; the ministry is a stakeholder. A privacy analysis that examines HIPAA and GDPR while omitting the law that actually governs the data would be a visible weakness, and the alternative — designing against the applicable jurisdiction with HIPAA and GDPR as comparative reference models — is both more defensible and more original.
+Anchoring the normative analysis in Nepali law rather than in the more commonly cited American and European instruments is deliberate. The data subjects are Nepali, the systems run on Nepali infrastructure, and the ministry is a stakeholder. A privacy analysis that examined HIPAA and GDPR while omitting the law that actually governs the data would be a visible weakness. Notably, the consent and purpose provisions summarized above map directly onto requirements PR-01 (purpose limitation) and PR-03 (consent honored, override only with recorded justification), which is why consent enforcement was added to the artifact (§6.6).
 
 ---
 
 ## 2.7 Health-sector cybersecurity
 
-**[REQUIRES STAGE 3 — literature on healthcare cybersecurity: threat landscape, ransomware, insider threat, medical device security, and the specific challenges of low-resource settings. The analytical point to establish: this literature substantially predates agentic access as a threat surface, and its controls presume human or fixed-application actors.]**
+The health-cybersecurity literature is organized around the hospital as an institution under attack. Argaw et al. (2020) recommend a risk-based approach — identifying at-risk IT assets, weighing risks and benefits, and investing in end-user training, patch management and information sharing — and treat medical devices and privacy-conscious data sharing as distinct problems. **[REQUIRES STAGE 3 — add one or two LMIC-specific sources on health-system cybersecurity capacity; the institutional-database search should target these.]**
 
-Particular attention should be paid to work on **insider threat and inappropriate access to records**, since agent-mediated access is structurally closer to an insider-access problem than to a perimeter problem, and the audit and minimisation literature from that tradition is directly relevant.
+More directly relevant is the work on **inappropriate access by authorized insiders**, because agent-mediated access is structurally closer to an insider-access problem than to a perimeter problem: the agent holds valid credentials and the question is whether each use of them is appropriate. That literature relies on audit logs. Boxwala et al. (2011) applied statistical and machine-learning methods to EHR access logs to flag suspicious access, noting that conventional audit relies on simple patterns such as VIP records; an AMIA evaluation of rule-based auditing found that the volume of accesses in large organizations makes manual review infeasible (**[VERIFY authors and citation for PMC5977720]**).
+
+Two points carry forward. First, this literature presumes human or fixed-application actors; it predates agentic access as a threat surface. Second, it shows that audit is only useful when the record identifies **who acted, on which patient, and why** — the properties a shared service account destroys and that requirement PR-04 restores.
 
 ---
 
@@ -226,28 +272,30 @@ Particular attention should be paid to work on **insider threat and inappropriat
 
 ### 2.8.1 Gap analysis
 
-**Table 2.2 — Literature gap analysis** *(provisional pending §2.1.2 execution)*
+**Table 2.2 — Literature gap analysis**
 
 | Body of work | What it establishes | What it does not address | This research |
 |---|---|---|---|
-| DHIS2–FHIR interoperability and mediation | System-to-system exchange, mediation, mapping, transformation | Presumes a deterministic client integrating against a fixed contract | Extends the mediation pattern to a non-deterministic agent caller |
-| SMART on FHIR / SMART App Launch | Delegated user authorisation to a registered, reviewed application; scoped tokens | Client behaviour is fixed and inspectable; an agent's is neither; single-backend; no response-side control | Adapts scope delegation where client behaviour cannot be fixed in advance |
-| MCP specification and its authorisation revisions | Transport-level authentication; OAuth 2.1 resource-server pattern | Per-tool authorisation, response minimisation, audit obligation, injection resistance | Adds a policy, minimisation and audit layer above transport authentication; documents where the specification constrains enforcement |
-| OWASP LLM Top 10; NIST AI RMF; ISO/IEC 23894 | Names and structures the threat classes and risk functions | Domain- and technology-neutral; no reference architecture; no health-data instantiation | Instantiates the taxonomy against a concrete sixty-one-tool health surface with implemented, tested controls |
-| LLMs in healthcare | Model capability, clinical accuracy, hallucination behaviour | Evaluates *models*; the access architecture is largely assumed | Shifts the unit of analysis from model behaviour to access architecture |
-| Health-sector cybersecurity | Network, endpoint, ransomware, regulatory posture | Substantially predates agentic access as a threat surface | Adds the agent mediation boundary to the health threat model |
-| Zero trust architecture | Per-request evaluation; PDP/PEP separation; no implicit trust | Formulated for subjects whose intent is stable once authorised | Applies and tests the decomposition where the subject's intent is rewritable by its own inputs |
+| DHIS2 and FHIR implementation (Dehnavieh et al., 2019; Byrne & Sæbø, 2022; Ayaz et al., 2021; Bhatt et al., 2024) | Adoption, data use, data quality, implementation challenges, including in Nepal | Access governance when data are reached through an intermediary | Preserves organizational-unit and patient scope through an agent intermediary |
+| SMART App Launch 2.2.0 | Delegated, scoped, per-user authorization to a registered application | Run-time-chosen behavior; task/purpose granularity; non-FHIR backends; response-side control | Adapts scope delegation to a caller whose behavior cannot be fixed in advance |
+| MCP 2025-11-25 and 2026-07-28 | Transport-level OAuth 2.1; audience binding; no token passthrough; (2026) routable tool names | Patient-level scope, purpose-bounded disclosure, consent, retention obligation | Adds these above transport authentication; records where the specification constrains enforcement |
+| MCP measurement studies (Zhou et al., 2026; Huang et al., 2026; Hasan et al., 2025) | Widespread missing authentication and caller-identity confusion | Remedies evaluated in a regulated domain | Demonstrates and measures a remedy in health |
+| Agent runtime enforcement (Debenedetti et al., 2025; Shi et al., 2025; Wang et al., 2026; Wang, Zhu & Li, 2026) | Tool-call PEPs, information-flow labels, privilege policies, hash-chained audit | Patient/organizational-unit scope, consent, purpose minimization, per-patient accountability; health workloads and false-positive cost | Instantiates these mechanisms with health semantics and evaluates them against a real baseline |
+| Prompt-injection research (Greshake et al., 2023; Zhan et al., 2024; Debenedetti et al., 2024) | Indirect injection; benchmarks for general-purpose agents | Health records as an injection vector; consequences under patient scope | Tests injection through DHIS2 free text and OCL descriptions |
+| LLMs and agents in health (Singhal et al., 2023; Thirunavukarasu et al., 2023; Jiang et al., 2025) | Model capability; agent task completion on FHIR | The access architecture: whom the agent acts for, what it may see | Shifts the unit of analysis from model behavior to access architecture |
+| Health cybersecurity and insider access (Argaw et al., 2020; Boxwala et al., 2011) | Institutional risk management; audit-based detection of inappropriate access | Agentic access as a threat surface | Adds the agent mediation boundary to the health threat model |
+| Zero trust (Rose et al., 2020) | Per-request evaluation; PDP/PEP separation | Subjects whose intent is rewritten by their own inputs | Tests the decomposition where intent is rewritable |
 
 ### 2.8.2 Gap statement
 
-> The reviewed literature addresses health-system interoperability for deterministic clients, and AI-security risk at the level of general frameworks and model-level behaviour. It indicates limited empirical work on the architectural boundary between the two: specifically, how per-user authorisation, task-bounded disclosure and semantically complete auditability from an existing health information system can be preserved when access is delegated to an autonomous agent, and limited comparative evaluation of such controls against a working implementation.
+> The reviewed literature addresses health-system interoperability for deterministic clients, and agent security through domain-neutral runtime enforcement evaluated on general-purpose benchmarks. Measurement studies show that deployed MCP servers commonly lack per-caller and per-tool authorization. The review located no work that binds an AI agent's tool calls to the authenticated acting clinician's organizational-unit and patient scope across heterogeneous health backends, evaluates patient consent as an enforcement input, bounds disclosure by declared purpose, and makes each patient's access history reconstructible — and none that evaluates such controls against a working, un-governed baseline with the false-positive cost on legitimate health workloads measured.
 
-**[TO BE RESTATED after §2.1.2 is executed, in whatever form the evidence supports. If the search identifies work that substantially addresses this gap, the gap must be narrowed or the contribution repositioned — most plausibly onto the empirical evaluation and the specification-limitation findings, which stand independently. This possibility is anticipated in §3.9 and is not treated as a failure condition.]**
+This is narrower than the gap stated in the research proposal. As anticipated in §3.9, the search found work that substantially addresses the *generic* mechanism — a tool-call enforcement point with taint labels and a hash-chained audit. The contribution is therefore repositioned onto the **health-specific authorization semantics**, the **empirical evaluation**, and the **specification-limitation findings**, all of which stand independently of the generic mechanism.
 
 ### 2.8.3 Positioning of the contribution
 
-Following Gregor and Hevner's (2013) knowledge-contribution framework, this research is positioned as **exaptation**: known solutions — zero-trust policy decomposition, attribute-based authorisation, data minimisation, structured audit — extended to a new problem domain in which their existing formulations do not straightforwardly apply.
+Following Gregor and Hevner's (2013) knowledge-contribution framework, this research is positioned as **exaptation**: known solutions — zero-trust policy decomposition, attribute-based authorization, information-flow labeling, data minimization and structured audit — extended to a problem domain in which their existing formulations do not straightforwardly apply.
 
-The positioning is deliberately modest. It concedes that the constituent mechanisms are not novel and locates the contribution in the extension, the instantiation and the evidence. It also supplies the direct answer to the anticipated challenge that the artefact is merely an API gateway with an audit log:
+The positioning is deliberately modest. It concedes that the constituent mechanisms are not novel, cites the work in which they appear (§2.4.4), and locates the contribution in the extension, the instantiation and the evidence. It also supplies the direct answer to the anticipated challenge that the artifact is "a gateway with a log" (§12, Q1):
 
-> A conventional gateway authorises a known client whose behaviour is fixed. This layer authorises a non-deterministic caller whose instructions can be rewritten by the data it retrieves. That difference is what makes the response gate, the structural separation of data from instruction, and the semantically complete audit record architecturally necessary rather than incremental.
+> A conventional gateway authorizes a known client whose behavior is fixed, and a generic agent firewall decides whether a tool call is allowed. This layer decides whether *this clinician*, through an agent whose instructions can be rewritten by what it reads, may obtain *this patient's* data, for *this purpose*, given *this patient's recorded consent* — and leaves a record from which the patient's own access history can be reconstructed. Those semantics, not the interception point, are what make the response gate, the consent evaluation and the per-patient audit necessary rather than incremental.

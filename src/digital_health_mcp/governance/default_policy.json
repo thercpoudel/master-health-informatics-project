@@ -1,23 +1,17 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Default governance policy for the Digital Health MCP server. Tier assignment follows thesis Table 4.8; roles map to Keycloak realm or client roles. Anything not listed here is denied.",
   "tiers": {
     "probe": [
       "dhis2_ping", "dhis2_whoami", "fhir_ping",
-      "terminology_ping", "terminology_status", "terminology_version",
+      "terminology_status",
       "governance_whoami", "governance_declare_purpose", "governance_approval_status",
       "governance_declare_break_glass"
     ],
     "T0": [
-      "concept_details", "concept_exists", "confidence_score", "expand_collection",
-      "explain_mapping", "find_children", "find_duplicate_concepts", "find_equivalent",
-      "find_mapping", "find_parent", "find_related", "get_collection",
-      "get_organization", "get_source", "list_collections", "list_concept_versions",
-      "list_organizations", "list_sources", "lookup_concept", "search_by_code",
-      "search_by_language", "search_by_name", "search_by_synonym", "search_collections",
-      "search_concept", "search_sources", "semantic_similarity", "suggest_mapping",
-      "suggest_standard_code", "terminology_search", "translate_code", "translate_concept",
-      "validate_code", "validate_mapping",
+      "terminology_search", "terminology_lookup", "terminology_validate",
+      "terminology_translate", "terminology_relations", "terminology_compare",
+      "terminology_browse", "terminology_suggest",
       "fhir_check_codings"
     ],
     "T1": [

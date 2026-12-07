@@ -14,33 +14,24 @@ object of ``{"<uri>": "<SOURCE>" | "<OWNER>/<SOURCE>"}``). When no owner is
 given it is discovered by searching OCL sources once and cached. The default
 source short codes match those referenced elsewhere in this connector and
 must be confirmed against the target OCL deployment.
+
+When a terminology registry is supplied, a coding whose system is routed to
+another server (e.g. SNOMED CT on Snowstorm, ICD-11 on the WHO ICD-API) is
+checked there with FHIR ``$validate-code`` / ``$translate`` instead of OCL.
 """
 
 from __future__ import annotations
 
-import json
-import os
 from typing import Any
 
+from ..terminology.backends.ocl import TRANSLATABLE as _TRANSLATABLE
 from ..terminology.client import OCLClient, require_safe_segment
 from ..terminology.exceptions import OCLError, OCLNotFoundError
+from ..terminology.registry import TerminologyRegistry
+from ..terminology.systems import DEFAULT_CODE_SYSTEMS, code_system_map
 
-DEFAULT_CODE_SYSTEMS: dict[str, str] = {
-    "http://snomed.info/sct": "SNOMEDCT",
-    "http://id.who.int/icd/release/11/mms": "ICD11",
-    "http://loinc.org": "LOINC",
-}
-
-# Map types usable as a translation (mirrors terminology.tools.translation).
-_TRANSLATABLE = {"SAME-AS", "SAME AS", "EQUIVALENT", "NARROWER-THAN", "BROADER-THAN"}
-
-
-def code_system_map() -> dict[str, str]:
-    raw = os.environ.get("INTEROP_CODE_SYSTEMS", "").strip()
-    table = dict(DEFAULT_CODE_SYSTEMS)
-    if raw:
-        table.update(json.loads(raw))
-    return table
+__all__ = ["DEFAULT_CODE_SYSTEMS", "code_system_map", "extract_codings",
+           "validate_resource_codings", "to_operation_outcome"]
 
 
 def extract_codings(node: Any, path: str = "") -> list[dict[str, Any]]:
@@ -70,10 +61,34 @@ def extract_codings(node: Any, path: str = "") -> list[dict[str, Any]]:
 
 
 class CodingValidator:
-    def __init__(self, client: OCLClient, systems: dict[str, str] | None = None) -> None:
+    def __init__(
+        self, client: OCLClient, systems: dict[str, str] | None = None,
+        registry: TerminologyRegistry | None = None,
+    ) -> None:
         self.client = client
         self.systems = systems if systems is not None else code_system_map()
+        self.registry = registry
         self._owners: dict[str, tuple[str, str] | None] = {}
+
+    async def _check_external(
+        self, backend: Any, coding: dict[str, Any], target_system: str
+    ) -> dict[str, Any]:
+        """Check a coding on a non-OCL server with $validate-code / $translate."""
+        assert self.registry is not None
+        ref = self.registry.parse(coding.get("system") or "")
+        out = {**coding, "status": None, "terminology_server": backend.name,
+               "translations": []}
+        result = await backend.validate(ref, coding["code"], coding.get("display") or "")
+        out["status"] = result["status"]
+        out["server_display"] = result.get("display_name")
+        if target_system and result["valid"]:
+            _, target = self.registry.resolve(target_system)
+            out["translations"] = [
+                {"system": m.get("to_system") or target_system, "code": m.get("to_concept_code"),
+                 "display": m.get("to_concept_name"), "map_type": m.get("map_type")}
+                for m in await backend.translate(ref, coding["code"], target, 25)
+            ]
+        return out
 
     def source_for(self, system: str | None) -> str | None:
         return self.systems.get(system or "")
@@ -106,6 +121,10 @@ class CodingValidator:
         return result
 
     async def check(self, coding: dict[str, Any], target_system: str = "") -> dict[str, Any]:
+        if self.registry is not None and coding.get("system"):
+            backend, _ = self.registry.resolve(coding["system"])
+            if backend is not self.registry.ocl:
+                return await self._check_external(backend, coding, target_system)
         out = {**coding, "status": None, "ocl_source": None, "translations": []}
         spec = self.source_for(coding.get("system"))
         if spec is None:
@@ -172,7 +191,9 @@ def to_operation_outcome(results: list[dict[str, Any]]) -> dict[str, Any]:
         severity, code = _SEVERITY.get(r["status"], ("error", "exception"))
         detail = f"{r['system']}|{r['code']}: {r['status']}"
         if r["status"] == "display-mismatch":
-            detail += f" (resource says '{r['display']}', OCL says '{r.get('ocl_display')}')"
+            server = r.get("terminology_server", "OCL")
+            shown = r.get("server_display") or r.get("ocl_display")
+            detail += f" (resource says '{r['display']}', {server} says '{shown}')"
         if r.get("error"):
             detail += f" ({r['error']})"
         issues.append({"severity": severity, "code": code, "diagnostics": detail,
@@ -185,9 +206,9 @@ def to_operation_outcome(results: list[dict[str, Any]]) -> dict[str, Any]:
 
 async def validate_resource_codings(
     resource: dict[str, Any], client: OCLClient, target_system: str = "",
-    systems: dict[str, str] | None = None,
+    systems: dict[str, str] | None = None, registry: TerminologyRegistry | None = None,
 ) -> dict[str, Any]:
-    validator = CodingValidator(client, systems)
+    validator = CodingValidator(client, systems, registry)
     results = []
     for coding in extract_codings(resource):
         try:

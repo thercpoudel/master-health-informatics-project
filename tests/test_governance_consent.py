@@ -157,7 +157,7 @@ def test_break_glass_turns_refusal_into_an_approval_request():
 
 
 def test_ungated_tiers_and_disabled_consent_skip_the_check():
-    d = decide("lookup_concept", {"owner": "IHIMS", "source": "SNOMEDCT", "code": "1"})
+    d = decide("terminology_lookup", {"system": "IHIMS/SNOMEDCT", "code": "1"})
     assert d.consent is None
     raw = json.loads(json.dumps(Policy.load().raw))
     raw["consent"]["enabled"] = False

@@ -113,7 +113,7 @@ def test_denied_approval_is_not_usable(gov):
 
 def test_taint_requires_assent_and_assent_clears_it(gov):
     layer = gov[1]
-    assert run(gov, "search_concept", {"query": "fever"}).outcome == "completed"
+    assert run(gov, "terminology_search", {"query": "fever"}).outcome == "completed"
     args = {"resource_type": "Patient", "resource_id": "pat-001"}
     suspended = run(gov, "fhir_read", args)
     assert suspended.outcome == "approval_required"

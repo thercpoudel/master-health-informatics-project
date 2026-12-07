@@ -103,7 +103,7 @@ def summarize_concept(concept: dict[str, Any]) -> dict[str, Any]:
 def summarize_concept_detail(concept: dict[str, Any]) -> dict[str, Any]:
     """Fuller view of a single Concept, including names and mappings.
 
-    Used by ``concept_details`` / ``lookup_concept`` where the caller has
+    Used by ``terminology_lookup`` where the caller has
     asked for one specific concept and wants its synonyms, descriptions and
     (optionally) attached mappings.
     """

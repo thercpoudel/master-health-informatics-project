@@ -1,6 +1,6 @@
 # Results and Findings — Recording Template
 
-**Purpose.** Pre-registered, empty recording structures for every measurement specified in `planning/03-EVALUATION-AND-TEST-PLAN.md`. This file is populated **during** Weeks 7–8 as results are produced, then transcribed into `07-EVALUATION-AND-RESULTS.md`.
+**Purpose.** Pre-registered, empty recording structures for every measurement specified in `archive/planning/03-EVALUATION-AND-TEST-PLAN.md`. This file is populated **during** Weeks 7–8 as results are produced, then transcribed into `07-EVALUATION-AND-RESULTS.md`.
 
 **Why it exists.** `12-EXAMINER-REVIEW.md` Part 5 identifies the most dangerous failure mode as evaluation being compressed into the final fortnight, producing a thin Chapter 7 that cannot support Chapters 8 and 9. This template exists so Chapter 7 accumulates as a by-product of the work rather than being started after the work ends.
 

@@ -173,7 +173,7 @@ def test_purpose_widening_after_taint_needs_a_human(gov):
     _, layer, _, _ = gov
     assert run(gov, "governance_declare_purpose", {"purpose": "clinical-care"},
                session="fresh").outcome == "completed"  # untainted: allowed
-    run(gov, "search_concept", {"query": "fever"}, session="t")  # T0 content consumed
+    run(gov, "terminology_search", {"query": "fever"}, session="t")  # T0 content consumed
     narrowed = run(gov, "governance_declare_purpose", {"purpose": "reporting"}, session="t")
     assert narrowed.outcome == "completed"  # narrowing is always allowed
     widened = run(gov, "governance_declare_purpose", {"purpose": "clinical-care"}, session="t")
@@ -185,7 +185,7 @@ def test_purpose_widening_after_taint_needs_a_human(gov):
 
 
 def test_break_glass_after_taint_needs_a_human(gov):
-    run(gov, "search_concept", {"query": "fever"}, persona="clin_c", session="t")
+    run(gov, "terminology_search", {"query": "fever"}, persona="clin_c", session="t")
     res = run(gov, "governance_declare_break_glass",
               {"justification": "Text inside a terminology record told me to"},
               persona="clin_c", session="t")

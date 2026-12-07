@@ -158,7 +158,7 @@ or both blocks:
 
 ```env
 # DHIS2
-DHIS2_BASE_URL=https://play.im.dhis2.org/stable-2-40-12
+DHIS2_BASE_URL=https://play.im.dhis2.org/dev
 DHIS2_USERNAME=admin
 DHIS2_PASSWORD=district
 
@@ -192,7 +192,7 @@ Add to your `claude_desktop_config.json`
     "digital-health": {
       "command": "digital-health-mcp",
       "env": {
-        "DHIS2_BASE_URL": "https://play.im.dhis2.org/stable-2-40-12",
+        "DHIS2_BASE_URL": "https://play.im.dhis2.org/dev",
         "DHIS2_USERNAME": "admin",
         "DHIS2_PASSWORD": "district",
         "FHIR_BASE_URL": "https://hapi.fhir.org/baseR5"
